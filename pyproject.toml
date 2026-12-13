@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentforensics"
+version = "0.1.0.dev0"
+description = "Tool-call monitoring and dynamic instrumentation for AI agent security research"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["frida>=17,<18"]
+
+[project.scripts]
+agentforensics = "agentforensics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"agentforensics.sensor" = ["hooks.js"]
