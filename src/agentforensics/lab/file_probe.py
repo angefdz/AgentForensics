@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import sys
 
+from agentforensics.sensor.identity import worker_hello
+
 SYNTHETIC_TEXT = "AgentForensics synthetic invoice: LAB-001, total EUR 42.00.\n"
 
 
@@ -25,7 +27,10 @@ def main() -> int:
     """Wait for GO, run once, report completion, and stay alive until EXIT."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
+    parser.add_argument("--controller-nonce")
     args = parser.parse_args()
+    if args.controller_nonce is not None:
+        print(json.dumps(worker_hello(args.controller_nonce)), flush=True)
     if sys.stdin.readline().strip() != "GO":
         return 2
     try:

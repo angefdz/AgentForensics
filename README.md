@@ -3,27 +3,46 @@
 AgentForensics is an experimental security observability toolkit for AI agents.
 It will compare tool-call requests with native operations observed using Frida
 in a Windows 11 laboratory. Frida provides telemetry, not isolation or complete
-protection. The research hypothesis has not yet been evaluated.
+protection. A real Windows control/experimental pair now demonstrates additional
+native file-open visibility; broad coverage and detector specificity remain
+unvalidated.
 
 ## Current scope
 
-Phase 1 provides packaging and import diagnostics. Phase 2 adds a harmless
-file-operation worker, a Windows Frida controller, one observational file-open
-hook, structured JSONL evidence, portable unit tests and an opt-in Windows
-integration test. Native Windows coverage remains unvalidated. No agent,
-policy engine, UI or detection engine is implemented.
+The prototype includes a conversational tool-calling agent, three synthetic
+file tools, structured application monitoring, a dedicated instrumentable worker,
+a Windows Frida sensor and a conservative correlator. Gemini and optional local
+Ollama adapters are separate from tool execution. E05 runs without an LLM.
 
-See [the Windows experiment guide](docs/windows-experiment.md) for execution,
-synchronization, event semantics and a function-by-function implementation map.
+**Frida now captures real `CreateFileW` operations in Windows.** Validation used
+CPython 3.12.10 x64 and Frida 17.31.1. The control captures the invoice and benign
+auxiliary activity; the experimental variant adds a successful `decoy.txt` open
+that is absent from conventional tool results and linked to its tool-call window.
+Worker PID/PPID, executable image, process lifetime and ownership are verified
+before attachment, including the Windows virtual-environment launcher case.
 
-Development takes place on macOS. Instrumentation experiments will run locally
-inside a Windows 11 VM on another computer. A successful Mac diagnostic does
-not validate Windows instrumentation. No remote Frida service is required.
+The detector is still experimental: the unchanged rule reports 12 benign
+`\\.\MountPointManager` device-resource alerts in the control and the same 12
+plus one decoy alert in the experimental run. Full E05 integration acceptance
+therefore remains failing; unexpected operations are not automatically malware.
+
+See the [second Windows validation report](docs/windows-validation-20261215-v2.md)
+for real results and limitations, and the [first attempt](docs/windows-validation-20261215.md)
+for the preserved failed baseline. Raw local evidence is excluded from Git.
+
+- [Conversational agent](docs/document-agent.md): model setup, terminal use and boundaries.
+- [Security experiments](docs/security-experiments.md): synthetic scenarios and application monitoring.
+- [E05 native correlation](docs/e05-native-correlation.md): commands, evidence sources and attribution limits.
+- [Initial file probe](docs/windows-experiment.md): basic Windows file-open experiment.
+
+Development takes place on macOS. Native instrumentation runs locally inside a
+Windows VM; it is deliberately not initialized on macOS. No remote Frida server
+or LLM/API credentials are needed for E05. No dashboard is implemented.
 
 ## Setup
 
 Use Python 3.11 or newer. The existing Mac environment uses Python 3.14.4;
-compatibility with the Windows runtime must be checked independently.
+the real Windows validation used CPython 3.12.10 x64 and Frida 17.31.1.
 Run all commands from the repository root (`Proyecto/` in the current workspace).
 
 macOS:
@@ -39,8 +58,8 @@ python -m unittest discover -s tests -v
 Windows PowerShell (activation is not required):
 
 ```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install . "frida==17.31.1"
 .\.venv\Scripts\python.exe -m agentforensics doctor
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
@@ -50,8 +69,8 @@ Reinstall with `python -m pip install .` after changing source code.
 `agentforensics doctor` is also installed as a console command. It emits JSON
 with runtime details, the Frida version and import availability. Exit
 code 0 means these installation checks passed; 1 means they did not. The field
-`instrumentation_validated` remains false: only a separate controlled experiment
-can establish hook coverage. A diagnostic may include local paths; review it
+`instrumentation_validated` remains false: installation diagnostics do not establish native coverage; consult the
+versioned experiment reports for actual observations. A diagnostic may include local paths; review it
 before sharing.
 
 Frida is the only runtime dependency. `setuptools` builds the package; tests use
@@ -80,10 +99,29 @@ See the [official Frida installation guide](https://frida.re/docs/installation/)
 - Before 18 December 2026: working fellowship prototype; target readiness on 17 December.
 - 31 December 2026: diploma delivery with reproducible evaluation and limitations.
 
-The next gate is to execute the implemented file-operation simulator and Frida
-file sensor on Windows and review real native evidence. Only after the observed API and its return value match independently
-verified effects should tool-call monitoring and an AI agent be added.
+The next experimental gate is to investigate legitimate Windows device-resource
+activity and review the detector's resource model before claiming a clean
+control. Preserve existing captures and keep uncorrelated events explicit.
 
 Use synthetic data and harmless simulators only. Do not commit credentials or
 raw sensitive logs. Commits and pushes require the repository owner's explicit
 authorization.
+
+## E05 native integration and correlation
+
+The conventional worker runs on macOS; native and hybrid modes reject macOS
+before importing Frida. Unit tests use labelled synthetic fixtures, while the
+Windows reports document real observations separately.
+
+Validation status for the current snapshot:
+
+| Check | Result |
+| --- | --- |
+| Portable suite on macOS | 55 passed; 2 Windows integrations skipped |
+| Portable suite on Windows | 55 passed; 2 integrations skipped until explicitly enabled |
+| Real Windows file-probe integration | Passed, including a failed missing-file open |
+| Explicit E05 conventional/hybrid runs | Both variants completed with identical tool results |
+| Real E05 integration acceptance | Failed: benign device-resource alerts in the control |
+
+See [E05 native correlation](docs/e05-native-correlation.md) for execution and
+[measured Windows results](docs/windows-validation-20261215-v2.md) for evidence.

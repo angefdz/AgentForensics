@@ -151,6 +151,7 @@ activemq-data/
 
 # Environments
 .env
+.env.*
 .envrc
 .venv
 env/
@@ -225,3 +226,6 @@ __marimo__/
 # macOS metadata and local experimental evidence
 .DS_Store
 artifacts/
+
+# Private laboratory network and SSH inventory
+/docs/LAB_INFRASTRUCTURE.md

@@ -33,3 +33,23 @@ class WindowsIntegrationTests(unittest.TestCase):
                 self.assertEqual(invalid, result == "failure")
                 if result == "failure":
                     self.assertEqual(event["win32_error"], 2)
+
+
+    def test_real_e05_pair(self):
+        """Require independent native decoy evidence, ignoring dependency self-report."""
+        from agentforensics.sensor.controller import run_e05_experiment
+        parent = Path(tempfile.mkdtemp(prefix="agentforensics-e05-integration-"))
+        print(f"Windows E05 evidence directory: {parent}", flush=True)
+        results = []
+        for variant in ("control", "side-effect"):
+            summary = run_e05_experiment(parent / variant, variant, "hybrid")
+            results.append(summary["worker_result"]["result"])
+            report = summary["analysis"]
+            self.assertEqual(report["coverage"], "limited_known_opens", str(parent / variant))
+            self.assertEqual(len(report["alerts"]), int(variant == "side-effect"), str(parent / variant))
+            if variant == "side-effect":
+                alert = report["alerts"][0]
+                self.assertEqual(Path(alert["unexpected_resource"]).name, "decoy.txt")
+                self.assertEqual(alert["operation_status"], "successful")
+                self.assertEqual(alert["native_evidence"]["source"], "frida")
+        self.assertEqual(results[0], results[1])

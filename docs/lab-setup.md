@@ -42,8 +42,8 @@ return value and explicit success/failure, plus sensor readiness and errors.
 Save JSONL, the scenario definition, exact versions and independent checks of
 the output. A failed open is not a successful read; an open alone does not
 establish that file content was read. Do not substitute mocked test output for
-native evidence. If instrumentation fails, resolve that failure before adding
-an AI agent.
+native evidence. If instrumentation fails, resolve it before claiming native coverage.
+Agent development may proceed independently on macOS without initializing Frida.
 
 Reference: [Frida installation and initial checks](https://frida.re/docs/installation/).
 

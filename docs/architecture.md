@@ -20,7 +20,7 @@ and postpones unused directories:
 | `events/` | Validate and collect evidence with source and sensor health. |
 | `security/` | Independently authorize requests before executing tools. |
 | `analysis/` | Correlate evidence and apply explicit detection rules. |
-| `agent/` | Adapt a deterministic simulator, then a model's tool calling. |
+| `agent/` | Run real model tool calling behind an injected model interface. |
 | `ui/` | Display evidence, uncertainty and alerts. |
 
 An AI model proposes a tool name and structured arguments. Local code performs
@@ -42,8 +42,9 @@ sources answer different questions and must retain their origins.
    must never reach the worker.
 5. Analysis: correlate sequential calls using identifiers, PID and intervals.
    Keep ambiguous evidence unassigned; time proximity alone is not causality.
-6. Agent: integrate a model behind the same tool interface only after the
-   deterministic path works. Add UI and controlled evaluation afterwards.
+6. Agent: the development order has been revised to advance real conversational
+   tool calling on macOS independently of Windows validation. Scripted model
+   responses are unit-test doubles only. Add UI and evaluation afterwards.
 
 Do not treat an unobserved event as proof that no operation happened. Record
 coverage gaps. Native Python stacks may not identify the responsible Python
@@ -57,3 +58,22 @@ stdin gate is independent of Frida startup. Hooks must install successfully
 before GO; completion uses an explicit sensor message barrier before detaching.
 See [the experiment guide](windows-experiment.md) for contracts and limitations.
 Portable test success is separate from pending Windows native integration.
+
+## Independent conversational agent track
+
+The current development order deliberately permits the macOS agent to advance
+while the Windows sensor is unvalidated. See [the agent guide](document-agent.md).
+The model boundary, sequential executor and application-generated call IDs
+prepare later monitoring and worker integration without implementing those
+components now. JsonlWriter is reused, but the native event validator is not:
+agent records and native evidence have different schemas and sources.
+
+## E05 worker and explicit sensor windows
+
+The E05 integration now uses a dedicated tool process, not the model process.
+The existing application executor records execution boundaries and waits for
+sensor marker acknowledgement. Correlation uses ordered sensor windows plus
+PID/TID; it does not compare Python and JavaScript timestamps. Native evidence,
+application logs and derived analysis remain separate. See
+[E05 native correlation](e05-native-correlation.md) for mode comparisons,
+Windows commands, function responsibilities and pending validation.

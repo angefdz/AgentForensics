@@ -101,7 +101,7 @@ class ControllerLifecycleTests(unittest.TestCase):
             order = []
             callbacks = {}
             process = Mock(pid=123)
-            process.stdout = io.StringIO('{"status":"completed"}\n')
+            process.stdout = io.StringIO('{"state":"worker_ready"}\n{"status":"completed"}\n')
             process.poll.return_value = None
             process.wait.return_value = 0
 
@@ -123,11 +123,14 @@ class ControllerLifecycleTests(unittest.TestCase):
             script.exports_sync.install.side_effect = install
             script.exports_sync.barrier.side_effect = lambda: callbacks["message"]({"type": "send", "payload": {"kind": "barrier"}}, None)
             session = Mock()
+            session.on.side_effect = lambda name, callback: callbacks.update({name: callback})
+            session.detach.side_effect = lambda: callbacks["detached"]("application-requested", None)
             session.create_script.return_value = script
             device = Mock()
             device.attach.return_value = session
             fake = SimpleNamespace(__version__="unit-test-double", get_local_device=lambda: device)
-            with patch.dict("sys.modules", {"frida": fake}), patch("agentforensics.sensor.controller.platform.system", return_value="Windows"), patch("agentforensics.sensor.controller.platform.platform", return_value="unit-test-platform"), patch("agentforensics.sensor.controller.subprocess.Popen", return_value=process):
+            verified = Mock(pid=123, evidence={"method": "unit-test-double", "worker_pid": 123})
+            with patch("agentforensics.sensor.controller.verify_worker", return_value=verified), patch.dict("sys.modules", {"frida": fake}), patch("agentforensics.sensor.controller.platform.system", return_value="Windows"), patch("agentforensics.sensor.controller.platform.platform", return_value="unit-test-platform"), patch("agentforensics.sensor.controller.subprocess.Popen", return_value=process):
                 if install_failure:
                     with self.assertRaisesRegex(RuntimeError, "hook unavailable"):
                         run_experiment(root)
@@ -139,14 +142,16 @@ class ControllerLifecycleTests(unittest.TestCase):
                     session.off.assert_called_once()
                 script.unload.assert_called_once()
                 session.detach.assert_called_once()
-                process.kill.assert_called_once()
+                verified.close.assert_called_once()
                 process.stdin.close.assert_called_once()
             return [json.loads(line) for line in (root / "events.jsonl").read_text().splitlines()]
 
     def test_hook_failure_never_releases_worker(self):
         """An attach/install failure preserves failure evidence and kills the worker."""
         rows = self.exercise(True)
-        self.assertEqual(rows[-1]["kind"], "run_failed")
+        self.assertEqual(rows[-2]["kind"], "run_failed")
+        self.assertEqual(rows[-1]["kind"], "sensor_detached")
+        self.assertTrue(rows[-1]["expected"])
 
     def test_readiness_precedes_go(self):
         """Successful orchestration is not mislabeled as proven native coverage."""
