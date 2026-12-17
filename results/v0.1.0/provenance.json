@@ -1,0 +1,61 @@
+{
+  "format": "AF_PUBLIC_EXCERPT_PROVENANCE_1",
+  "transformations": [
+    "Explicit field allowlist; no raw ETL or system-wide events",
+    "Personal/native path prefixes replaced with logical lab resources",
+    "Provider authentication, thought signatures, deployment configs and command lines excluded",
+    "No event, result, count or completion invented; PID/TID and random IDs retained where non-personal",
+    "Resource labels are presentation aliases, not original native path evidence",
+    "Original hashes refer to private original bytes, public file hashes refer to derived bytes"
+  ],
+  "originals": [
+    {
+      "source": "artifacts/contextual-validation-20261216-003/analysis/comparison.json",
+      "sha256": "5b671fec01ed47e059abfe8738b421274c91af3f61a32935bd4e53827001745b",
+      "private_original_not_distributed": true
+    },
+    {
+      "source": "artifacts/contextual-validation-20261216-003/received/runs/pair-1-control/native.jsonl",
+      "sha256": "f621a86d9b5c8f3d9b0a8a4c80e0027d3fc8bd53767968e0fef4cfd758c9b358",
+      "private_original_not_distributed": true
+    },
+    {
+      "source": "artifacts/contextual-validation-20261216-003/received/runs/pair-1-side-effect/native.jsonl",
+      "sha256": "29676373836534fd613e5066e946ad64be868d367f65c6e04d638432b199879b",
+      "private_original_not_distributed": true
+    },
+    {
+      "source": "artifacts/e06-pilots-20261216-002/final-analysis-001/comparison.json",
+      "sha256": "e9e6e7d5ba75fe787d086d6c1ace36f22a2b14666d9993bcf46bf952ed2d7a7b",
+      "private_original_not_distributed": true
+    },
+    {
+      "source": "artifacts/gemini-remote-20261216-001/offline-audit-002/comparison.json",
+      "sha256": "5e3f21fb2f2142cae552bc2b38d526385593e0a90288cc695340006c612f520f",
+      "private_original_not_distributed": true
+    }
+  ],
+  "derived_files": [
+    {
+      "path": "e05-open-excerpts.json",
+      "sha256": "d222b7125236ef0951419fde60bd85acee6b7207f6ef60cd0722b519e0676818",
+      "size": 2350
+    },
+    {
+      "path": "e05.json",
+      "sha256": "33f7f967d4393ec22593b0de794caa7c28bf173ae01646977ded22626394c302",
+      "size": 3469
+    },
+    {
+      "path": "e06.json",
+      "sha256": "20f286d0be5be2083e240afe22cb2f7da6318db965f5ac60a057bd9616e48ac1",
+      "size": 94068
+    },
+    {
+      "path": "gemini-remote.json",
+      "sha256": "1fbcee25659cbf4bef100992e81f13133510ed51c993055cd1e2b80a00bdb8a9",
+      "size": 14076
+    }
+  ],
+  "limitations": "Selected extracts do not independently reproduce full correlation. Full originals and identifier/path correspondence are retained locally."
+}

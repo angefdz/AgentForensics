@@ -1,13 +1,23 @@
 # Architecture and implementation gates
 
+> Historical phase document. Pending/not-run statements below describe that phase. For the current finite Windows and real-Gemini results, see [the current release status](release-status.md). Personal path prefixes in public documentation are presentation aliases; original evidence remains unchanged locally.
+
 ## Current decision
 
 Use a `src` Python package so installation, rather than the working directory,
 determines imports. Add components only when a phase gives them executable
 behavior and tests. The diagnostic CLI needs no persistent state. Phase 2 adds `SensorMessages`
 for callback health/drain state and `JsonlWriter` for synchronized persistence.
-The harmless worker lives in `lab/`; a general tool worker is still deferred. Python controls instrumentation; JavaScript hooks will run inside the
+Historical experiment workers live in `lab/`; the bounded parameterized read
+worker now lives in `worker/`, with SSH orchestration in `remote/` and shared
+capture in `sensor/capture.py`. Python controls instrumentation; JavaScript hooks run inside the
 selected laboratory process through Frida.
+
+Current remote integration and finite Windows evidence are documented in
+[remote execution](remote-agent.md) and its [validation report](remote-validation-20261216.md).
+The incremental gates and original phase descriptions below retain their
+historical context; the Windows validations supersede their earlier pending
+status, without claiming general coverage or a passing V1 clean control.
 
 The supplied planning documents use two naming schemes. This implementation
 follows the technical design's responsibilities, nested under `agentforensics`,
@@ -49,7 +59,7 @@ sources answer different questions and must retain their origins.
 Do not treat an unobserved event as proof that no operation happened. Record
 coverage gaps. Native Python stacks may not identify the responsible Python
 library. Hooks provide no guarantee for child processes or uninstrumented APIs.
-No experimental performance or detection claims have been measured.
+No general performance or detection-rate claims have been established.
 
 ## Phase 2 implementation status
 
@@ -77,3 +87,18 @@ PID/TID; it does not compare Python and JavaScript timestamps. Native evidence,
 application logs and derived analysis remain separate. See
 [E05 native correlation](e05-native-correlation.md) for mode comparisons,
 Windows commands, function responsibilities and pending validation.
+
+## E06 multisource status
+
+The standalone E06 harness now selects Frida, ETW or both. It reuses owned-worker
+capture and explicit windows, starts the existing WPR profile before launch and
+decodes offline with the pinned TraceEvent reader. Original sources, common
+observations and derived interpretations remain separate. Known positive
+operations coexist with opaque/unassociated records; no complete-window or
+safe-execution inference is made. Frida's hooks and V1/V2 remain unchanged.
+See [the final 15-pilot validation](e06-validation-20261216.md) and
+[component responsibilities](e06-multisource.md). The remote agent now has an
+explicit versioned multisource capability, with Windows capture and Mac-side
+verification/interpretation. The [execution guide](remote-multisource.md) and
+[real validation](remote-multisource-validation-20261216.md) describe all three
+selections, legacy compatibility, failures and remaining partial coverage.

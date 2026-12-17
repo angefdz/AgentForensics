@@ -1,11 +1,11 @@
 # AgentForensics
 
 AgentForensics is an experimental security observability toolkit for AI agents.
-It will compare tool-call requests with native operations observed using Frida
-in a Windows 11 laboratory. Frida provides telemetry, not isolation or complete
-protection. A real Windows control/experimental pair now demonstrates additional
-native file-open visibility; broad coverage and detector specificity remain
-unvalidated.
+It compares tool-call requests with native operations observed using Frida and
+ETW in a Windows 11 laboratory. The sensors provide partial telemetry, not
+isolation or complete protection. Real E05 and E06 observations demonstrate
+additional file/process visibility; broad coverage and detector specificity
+remain unvalidated.
 
 ## Current scope
 
@@ -21,10 +21,11 @@ that is absent from conventional tool results and linked to its tool-call window
 Worker PID/PPID, executable image, process lifetime and ownership are verified
 before attachment, including the Windows virtual-environment launcher case.
 
-The detector is still experimental: the unchanged rule reports 12 benign
+The detector is still experimental: the unchanged V1 rule reports 12 benign
 `\\.\MountPointManager` device-resource alerts in the control and the same 12
-plus one decoy alert in the experimental run. Full E05 integration acceptance
-therefore remains failing; unexpected operations are not automatically malware.
+plus one decoy alert in the experimental run. The separate contextual V2 profile
+passed its finite validation; V1 retains its historical control failure.
+Unexpected operations are not automatically malware.
 
 See the [second Windows validation report](docs/windows-validation-20261215-v2.md)
 for real results and limitations, and the [first attempt](docs/windows-validation-20261215.md)
@@ -34,6 +35,20 @@ for the preserved failed baseline. Raw local evidence is excluded from Git.
 - [Security experiments](docs/security-experiments.md): synthetic scenarios and application monitoring.
 - [E05 native correlation](docs/e05-native-correlation.md): commands, evidence sources and attribution limits.
 - [Initial file probe](docs/windows-experiment.md): basic Windows file-open experiment.
+- [Initial ETW pilot](docs/etw-pilot-20261216.md): historical WPR capture and
+  tracerpt read/write decoding failure, with original evidence preserved.
+- [TraceEvent evaluation](docs/traceevent-reader-20261216.md): the same ETL now
+  supports two reads and one write; an opaque worker FileIO event remains an
+  attribution gap in that historical pilot.
+- [E06 final validation](docs/e06-validation-20261216.md): 15 real file/process
+  pilots across Frida, ETW and both sources, corrected offline analysis and
+  explicit uncertainty; no complete-reconstruction or safe-execution claim.
+- [E06 architecture and commands](docs/e06-multisource.md), and the original
+  [minimal remote ETW extension](docs/etw-remote-integration-plan.md).
+- [Remote multisource execution](docs/remote-multisource.md): explicit Frida,
+  ETW or combined monitoring, terminal/Gemini instructions and dashboard data.
+  [Real remote validation](docs/remote-multisource-validation-20261216.md) records
+  successful scripted calls, the required-reader failure and original regressions.
 
 Development takes place on macOS. Native instrumentation runs locally inside a
 Windows VM; it is deliberately not initialized on macOS. No remote Frida server
@@ -50,7 +65,7 @@ macOS:
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install .
+python -m pip install -c constraints/validated-runtime.txt .
 python -m agentforensics doctor
 python -m unittest discover -s tests -v
 ```
@@ -59,12 +74,12 @@ Windows PowerShell (activation is not required):
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install . "frida==17.31.1"
+.\.venv\Scripts\python.exe -m pip install -c constraints/validated-runtime.txt .
 .\.venv\Scripts\python.exe -m agentforensics doctor
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Reinstall with `python -m pip install .` after changing source code.
+Reinstall with `python -m pip install -c constraints/validated-runtime.txt .` after changing source code.
 
 `agentforensics doctor` is also installed as a console command. It emits JSON
 with runtime details, the Frida version and import availability. Exit
@@ -99,9 +114,9 @@ See the [official Frida installation guide](https://frida.re/docs/installation/)
 - Before 18 December 2026: working fellowship prototype; target readiness on 17 December.
 - 31 December 2026: diploma delivery with reproducible evaluation and limitations.
 
-The next experimental gate is to investigate legitimate Windows device-resource
-activity and review the detector's resource model before claiming a clean
-control. Preserve existing captures and keep uncorrelated events explicit.
+The device-resolution mechanism has been investigated. V1 retains its original
+device alerts; the separately versioned, opt-in V2 profile has a finite Windows
+validation described below. Keep uncorrelated events explicit.
 
 Use synthetic data and harmless simulators only. Do not commit credentials or
 raw sensitive logs. Commits and pushes require the repository owner's explicit
@@ -113,7 +128,7 @@ The conventional worker runs on macOS; native and hybrid modes reject macOS
 before importing Frida. Unit tests use labelled synthetic fixtures, while the
 Windows reports document real observations separately.
 
-Validation status for the current snapshot:
+Historical V1 validation status (15 December 2026):
 
 | Check | Result |
 | --- | --- |
@@ -125,3 +140,69 @@ Validation status for the current snapshot:
 
 See [E05 native correlation](docs/e05-native-correlation.md) for execution and
 [measured Windows results](docs/windows-validation-20261215-v2.md) for evidence.
+
+## Opt-in contextual policy V2
+
+V2 retains the original V1 sensor/correlator and adds a bounded handle/query/close
+profile. Use `e05 --policy v2` to capture compatible evidence and obtain both
+`correlation.json` (unchanged V1) and `correlation-v2.json` (V2).
+
+On 16 December 2026, the final snapshot's macOS and Windows portable suites each
+passed 71 tests with 3 native integrations skipped. The new native V2 integration
+passed, as did the original file probe. In three fresh alternating E05 pairs,
+each control had zero V2 alerts and each experimental run had one real decoy.txt
+discrepancy. Twelve preflight opens per run remain indeterminate/uncorrelated.
+The original V1 E05 integration still fails its clean-control assertion; its
+test and alerts have not been weakened or suppressed.
+
+See [policy, code responsibilities and commands](docs/contextual-policy-v2.md)
+and [actual results, failed iteration and evidence](docs/windows-contextual-validation-20261216.md).
+These are finite results for the pinned laboratory runtime, not universal
+false-positive or false-negative guarantees.
+
+## Remote conversational-agent execution
+
+The agent now supports an explicit SSH executor: the model and credentials stay
+on the Mac, a fresh verified Windows worker executes each supported read under
+Frida, and the Mac verifies and correlates the recovered evidence before
+delivering tool data. The first backend supports only the validated synthetic
+invoice read; it has no local fallback or automatic retry.
+
+The scripted provider was validated with six real SSH/Windows/Frida calls:
+three controls had zero V2 alerts and three side-effect calls each retained one
+decoy discrepancy. Model decisions were simulated; native observations were
+real. Final portable suites passed 82 tests with 4 integrations skipped on both
+Mac and Windows. The original V1 native acceptance still fails and remains
+unchanged. This historical Frida-only stage used scripted decisions; the later real Gemini multisource demonstrations are documented below.
+
+See [remote execution, modules and commands](docs/remote-agent.md) and
+[measured results, IDs and preserved failures](docs/remote-validation-20261216.md).
+
+
+## First functional release — 0.1.0
+
+The existing agent now performs real Gemini tool calling through the SSH backend
+with combined Frida and ETW capture. In two authorized real conversations, Gemini
+requested the synthetic invoice, received the verified Windows result and
+summarized it correctly. The side-effect variant produced one decoy-open
+discrepancy supported by two sensor observations, not two independent actions.
+The control had no observed discrepancy; both runs retain partial coverage and
+unknown safety. No dashboard, network sensor or registry sensor is implemented.
+
+- [Current release status and requirements](docs/release-status.md).
+- [Real Gemini demonstration](docs/gemini-remote-demo-20261216.md).
+- [Public privacy-reduced experimental extracts](results/README.md).
+- [Dashboard evidence formats](docs/dashboard-evidence-contract.md).
+- [Dependency licenses and redistribution scope](THIRD_PARTY_NOTICES.md).
+
+A public clone includes source, tools, tests, documentation and derived results.
+It deliberately excludes original traces, deployment manifests, private SSH
+configuration, `.env`, keys, binary dependencies and virtual environments.
+Historical commands referencing local `artifacts/` collections require those
+private originals; they are not downloadable public example captures. A clean
+clone supports portable tests and generating new synthetic experiments, but
+native and remote runs require the documented Windows environment and locally
+prepared trusted configuration. No infrastructure is provisioned automatically.
+
+AgentForensics source is available under the [MIT license](LICENSE). Third-party
+dependencies retain their own licenses; see THIRD_PARTY_NOTICES.md.

@@ -161,7 +161,7 @@ class WorkerTests(unittest.TestCase):
             self.assertEqual(env["PYTHONPATH"], "src")
 
     def test_mac_native_mode_rejected_before_backend(self):
-        with patch("agentforensics.sensor.e05.platform.system", return_value="Darwin"), patch.dict("sys.modules", {"frida": None}):
+        with patch("agentforensics.sensor.capture.platform.system", return_value="Darwin"), patch.dict("sys.modules", {"frida": None}):
             with self.assertRaisesRegex(RuntimeError, "Windows"):
                 run_e05(Path("unused"))
 
@@ -225,7 +225,7 @@ class E05ControllerTests(unittest.TestCase):
             device.attach.return_value = session
             fake = SimpleNamespace(__version__="unit-test-double", get_local_device=lambda: device)
             verified = Mock(pid=4242, evidence={"method": "unit-test-double", "worker_pid": 4242})
-            with patch("agentforensics.sensor.e05.verify_worker", return_value=verified), patch.dict("sys.modules", {"frida": fake}), patch("agentforensics.sensor.e05.platform.system", return_value="Windows"), patch("agentforensics.sensor.e05.platform.platform", return_value="unit-test-platform"), patch("agentforensics.sensor.e05.subprocess.Popen", return_value=process):
+            with patch("agentforensics.sensor.capture.verify_worker", return_value=verified), patch.dict("sys.modules", {"frida": fake}), patch("agentforensics.sensor.capture.platform.system", return_value="Windows"), patch("agentforensics.sensor.capture.platform.platform", return_value="unit-test-platform"), patch("agentforensics.sensor.capture.subprocess.Popen", return_value=process):
                 if install_failure:
                     with self.assertRaisesRegex(RuntimeError, "hook unavailable"):
                         run_e05(root, mode="native")

@@ -4,7 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentforensics"
-version = "0.1.0.dev0"
+version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Tool-call monitoring and dynamic instrumentation for AI agent security research"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -17,4 +19,4 @@ agentforensics = "agentforensics.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"agentforensics.sensor" = ["hooks.js"]
+"agentforensics.sensor" = ["hooks.js", "context.js", "profiles/*.wprp"]

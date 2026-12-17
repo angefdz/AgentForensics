@@ -1,5 +1,7 @@
 # Laboratory setup
 
+> Historical phase document. Pending/not-run statements below describe that phase. For the current finite Windows and real-Gemini results, see [the current release status](release-status.md). Personal path prefixes in public documentation are presentation aliases; original evidence remains unchanged locally.
+
 ## Host and VM separation
 
 The Mac is the development host. Run the experimental controller, worker and

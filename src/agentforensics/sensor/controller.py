@@ -206,7 +206,7 @@ def run_experiment(root: Path, timeout: float = 20) -> Path:
         writer.close()
 
 
-def run_e05_experiment(root: Path, variant="control", mode="hybrid", timeout=20):
+def run_e05_experiment(root: Path, variant="control", mode="hybrid", timeout=20, *, policy="v1"):
     """Extend the existing controller with a dedicated tool-worker experiment."""
     from agentforensics.sensor.e05 import run_e05
-    return run_e05(root, variant, mode, timeout)
+    return run_e05(root, variant, mode, timeout, policy=policy)

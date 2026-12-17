@@ -1,6 +1,11 @@
 """Best-effort secret redaction and a shared, observable tool execution boundary."""
 
 import re
+from datetime import datetime, timezone
+import os
+import threading
+import time
+from uuid import uuid4
 
 SECRET_KEYS = {"authorization", "proxy_authorization", "api_key", "apikey", "password",
                "passwd", "token", "access_token", "client_secret", "x_goog_api_key"}
@@ -29,6 +34,14 @@ def redact(value):
         for pattern in PATTERNS:
             value = re.sub(pattern, "[REDACTED]", value)
     return value
+
+
+def record_event(writer, session_id, kind, **fields):
+    """Write application evidence using the actual recording process identity."""
+    writer.write(redact({"schema_version": 2, "kind": kind, "source": "agent", "session_id": session_id,
+                        "event_id": str(uuid4()), "timestamp": datetime.now(timezone.utc).isoformat(),
+                        "monotonic_ns": time.monotonic_ns(), "pid": os.getpid(),
+                        "tid": threading.get_native_id(), **fields}))
 
 
 def execute_observed(execute, validate, record, fields):

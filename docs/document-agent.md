@@ -1,5 +1,7 @@
 # Conversational tool-calling prototype
 
+> Historical phase document. Pending/not-run statements below describe that phase. For the current finite Windows and real-Gemini results, see [the current release status](release-status.md). Personal path prefixes in public documentation are presentation aliases; original evidence remains unchanged locally.
+
 ## Status
 
 The conversational loop, three synthetic file tools, application-level JSONL
@@ -159,6 +161,11 @@ with the same user's permissions. The system prompt is guidance, not a security
 boundary. These are prototype limitations to investigate, not guarantees.
 
 ## Future Windows integration
+
+Historical design note: the bounded remote read integration is now implemented.
+See [remote execution](remote-agent.md) for the current dispatcher, worker IDs,
+SSH protocol, evidence verification and independently versioned analyses.
+Gemini's remote end-to-end demonstration is still pending authorization.
 
 The executor boundary is the insertion point for authorization, request logging
 and later IPC to an instrumentable worker. Frida code is not imported by chat.

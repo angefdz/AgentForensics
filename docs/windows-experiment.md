@@ -1,5 +1,7 @@
 # Windows file-open experiment
 
+> Historical phase document. Pending/not-run statements below describe that phase. For the current finite Windows and real-Gemini results, see [the current release status](release-status.md). Personal path prefixes in public documentation are presentation aliases; original evidence remains unchanged locally.
+
 ## Status and scope
 
 The implementation is available; native coverage has not been validated on

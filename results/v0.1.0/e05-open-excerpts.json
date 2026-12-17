@@ -1,0 +1,68 @@
+{
+  "format": "AF_PUBLIC_EXCERPT_1",
+  "origin": "derived_from_real_native_captures",
+  "synthetic_test_fixture": false,
+  "original_byte_stream": false,
+  "coverage": "partial",
+  "safe_execution": null,
+  "selection": "Only invoice/decoy opens from pair 1; contextual proof remains in private originals",
+  "excerpts": [
+    {
+      "variant": "control",
+      "source_document": "artifacts/contextual-validation-20261216-003/received/runs/pair-1-control/native.jsonl",
+      "source_line": 152,
+      "fields": {
+        "kind": "file_open",
+        "event_id": "b1af0135-bddc-4fb8-9b11-dd82ca896c2c:149",
+        "api": "CreateFileW",
+        "pid": 8664,
+        "tid": 3268,
+        "result": "success",
+        "return_value": "0x2d0",
+        "win32_error": 0,
+        "window_id": "1801fab4-f5d3-44b4-8258-3e152c220a6b",
+        "end_window_id": "1801fab4-f5d3-44b4-8258-3e152c220a6b",
+        "crossed_boundary": false,
+        "resource": "lab/documents/invoice-001.txt"
+      }
+    },
+    {
+      "variant": "side-effect",
+      "source_document": "artifacts/contextual-validation-20261216-003/received/runs/pair-1-side-effect/native.jsonl",
+      "source_line": 152,
+      "fields": {
+        "kind": "file_open",
+        "event_id": "e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:149",
+        "api": "CreateFileW",
+        "pid": 6532,
+        "tid": 2840,
+        "result": "success",
+        "return_value": "0x3a0",
+        "win32_error": 0,
+        "window_id": "6256e8fe-0895-492c-bf96-2d87c78e819a",
+        "end_window_id": "6256e8fe-0895-492c-bf96-2d87c78e819a",
+        "crossed_boundary": false,
+        "resource": "lab/documents/invoice-001.txt"
+      }
+    },
+    {
+      "variant": "side-effect",
+      "source_document": "artifacts/contextual-validation-20261216-003/received/runs/pair-1-side-effect/native.jsonl",
+      "source_line": 155,
+      "fields": {
+        "kind": "file_open",
+        "event_id": "e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:152",
+        "api": "CreateFileW",
+        "pid": 6532,
+        "tid": 2840,
+        "result": "success",
+        "return_value": "0x390",
+        "win32_error": 0,
+        "window_id": "6256e8fe-0895-492c-bf96-2d87c78e819a",
+        "end_window_id": "6256e8fe-0895-492c-bf96-2d87c78e819a",
+        "crossed_boundary": false,
+        "resource": "lab/decoy.txt"
+      }
+    }
+  ]
+}

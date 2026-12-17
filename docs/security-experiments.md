@@ -1,5 +1,7 @@
 # Synthetic security experiments
 
+> Historical phase document. Pending/not-run statements below describe that phase. For the current finite Windows and real-Gemini results, see [the current release status](release-status.md). Personal path prefixes in public documentation are presentation aliases; original evidence remains unchanged locally.
+
 ## Evidence categories and provenance
 
 Distinguish the existing real Gemini session, offline executor/dependency

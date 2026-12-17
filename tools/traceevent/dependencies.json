@@ -1,0 +1,35 @@
+{
+  "scope": "Offline ETL reader only; not a general TraceEvent SDK deployment",
+  "packages": [
+    {
+      "id": "Microsoft.Diagnostics.Tracing.TraceEvent",
+      "version": "3.2.8",
+      "filename": "microsoft.diagnostics.tracing.traceevent.3.2.8.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.diagnostics.tracing.traceevent/3.2.8/microsoft.diagnostics.tracing.traceevent.3.2.8.nupkg",
+      "sha256": "37284f885e75326bbd1858bf19f20c9da2818fec7a3bd49803209209be5fd38d",
+      "assets": [
+        {
+          "member": "lib/netstandard2.0/Microsoft.Diagnostics.Tracing.TraceEvent.dll",
+          "sha256": "bc4ef3839aea46cebc54a557ecc115474c6eecadfbc68c76da087e8dd616ba7e"
+        },
+        {
+          "member": "lib/netstandard2.0/Microsoft.Diagnostics.FastSerialization.dll",
+          "sha256": "f01f02feaf1979d5d8a8c1a2a0f98818d33120a5234f7ae6bda1744585e05c71"
+        }
+      ]
+    },
+    {
+      "id": "System.Runtime.CompilerServices.Unsafe",
+      "version": "6.1.2",
+      "filename": "system.runtime.compilerservices.unsafe.6.1.2.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/system.runtime.compilerservices.unsafe/6.1.2/system.runtime.compilerservices.unsafe.6.1.2.nupkg",
+      "sha256": "5f6a7f53af3465f92beb6da873ebe0e496206c313313b98badee4355a6b25937",
+      "assets": [
+        {
+          "member": "lib/net462/System.Runtime.CompilerServices.Unsafe.dll",
+          "sha256": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+        }
+      ]
+    }
+  ]
+}

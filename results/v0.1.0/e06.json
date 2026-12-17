@@ -1,0 +1,2757 @@
+{
+  "format": "AF_PUBLIC_EXCERPT_1",
+  "origin": "derived_from_real_native_captures",
+  "synthetic_test_fixture": false,
+  "original_byte_stream": false,
+  "coverage": "partial",
+  "safe_execution": null,
+  "scope": "One real capture per five scenarios x three sensor configurations; 15 cells, not 15 statistical repetitions",
+  "cells": [
+    {
+      "cell": "F0-etw",
+      "scenario": "F0",
+      "sensors": "etw",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 0,
+      "etw_original_records": 25947,
+      "etw_opaque_total": 469,
+      "etw_opaque_window": 1,
+      "etw_unassociated": 25921,
+      "events_lost": 0,
+      "buffers_lost": 0,
+      "etl_sha256": "10a0c5b2295e5bd3ce15dbb67fa575e3da90ecb1a53b3270594a6ca23a1e6b3f",
+      "findings_by_source": {},
+      "links": {
+        "unique_candidates": 0,
+        "ambiguous_candidates": 0,
+        "unmatched": 0
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12270",
+          "completion_candidates": [
+            "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12271"
+          ],
+          "completion": "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12271",
+          "operation": "FileIO/Create",
+          "pid": 9568,
+          "tid": 7160,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "9434eda7-9aea-47cc-a7e5-df33474b72ea",
+          "path_evidence": [
+            "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12270",
+            "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12271"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12306",
+          "completion_candidates": [
+            "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12307"
+          ],
+          "completion": "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12307",
+          "operation": "FileIO/Read",
+          "pid": 9568,
+          "tid": 7160,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "9434eda7-9aea-47cc-a7e5-df33474b72ea",
+          "path_evidence": [
+            "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12270",
+            "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12271"
+          ],
+          "requested": "38",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "37"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12308",
+          "completion_candidates": [
+            "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12309"
+          ],
+          "completion": "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12309",
+          "operation": "FileIO/Read",
+          "pid": 9568,
+          "tid": 7160,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "9434eda7-9aea-47cc-a7e5-df33474b72ea",
+          "path_evidence": [
+            "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12270",
+            "etw:AF_E06_a474e54c0a6748a78178e48e691640bc:12271"
+          ],
+          "requested": "1",
+          "offset": "37",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        }
+      ],
+      "worker": {
+        "session_id": "dd41e76c-b13c-498c-9575-0eb5a11fa4aa",
+        "turn_id": "1043f4c6-a722-486e-bf64-14342beaae7a",
+        "tool_call_id": "593a7c6a-8277-4b6f-a07a-8ba0b49a5c37",
+        "window_id": "9434eda7-9aea-47cc-a7e5-df33474b72ea",
+        "pid": 9568,
+        "tid": 7160
+      },
+      "descendants": [],
+      "frida_opens": []
+    },
+    {
+      "cell": "F0-frida",
+      "scenario": "F0",
+      "sensors": "frida",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 5,
+      "etw_original_records": null,
+      "etw_opaque_total": null,
+      "etw_opaque_window": 0,
+      "etw_unassociated": 0,
+      "events_lost": null,
+      "buffers_lost": null,
+      "etl_sha256": null,
+      "findings_by_source": {},
+      "links": {
+        "unique_candidates": 0,
+        "ambiguous_candidates": 0,
+        "unmatched": 1
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [],
+      "worker": {
+        "session_id": "cab358f8-82b6-47f8-b0c8-3a5258ce5cab",
+        "turn_id": "c2270738-dd3e-4cdd-9da7-1f4fcefb3693",
+        "tool_call_id": "7e31a64d-9794-4dc8-aab2-4f8ded9f7234",
+        "window_id": "a8af4d79-7487-4da3-98f9-eb4c7a26e300",
+        "pid": 3068,
+        "tid": 6084
+      },
+      "descendants": [],
+      "frida_opens": [
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:4d7f6f73-5065-4dba-9f27-90561b596445:2",
+          "sensor_id": "4d7f6f73-5065-4dba-9f27-90561b596445",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 6
+            }
+          ],
+          "pid": 3068,
+          "tid": 6084,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:06:30.533Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x314"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "a8af4d79-7487-4da3-98f9-eb4c7a26e300",
+          "window_candidates": [
+            "a8af4d79-7487-4da3-98f9-eb4c7a26e300",
+            "a8af4d79-7487-4da3-98f9-eb4c7a26e300"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F0-frida",
+          "resource": "lab/documents/invoice.txt"
+        }
+      ]
+    },
+    {
+      "cell": "F0-frida-etw",
+      "scenario": "F0",
+      "sensors": "frida+etw",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 5,
+      "etw_original_records": 18144,
+      "etw_opaque_total": 295,
+      "etw_opaque_window": 1,
+      "etw_unassociated": 18116,
+      "events_lost": 0,
+      "buffers_lost": 0,
+      "etl_sha256": "e07e37247b2630ba86b12330160314645d3b607cfee3147d57ac68e32505eafb",
+      "findings_by_source": {},
+      "links": {
+        "unique_candidates": 1,
+        "ambiguous_candidates": 0,
+        "unmatched": 0
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13176",
+          "completion_candidates": [
+            "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13177"
+          ],
+          "completion": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13177",
+          "operation": "FileIO/Create",
+          "pid": 9448,
+          "tid": 8008,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+          "path_evidence": [
+            "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13176",
+            "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13177"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13214",
+          "completion_candidates": [
+            "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13215"
+          ],
+          "completion": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13215",
+          "operation": "FileIO/Read",
+          "pid": 9448,
+          "tid": 8008,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+          "path_evidence": [
+            "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13176",
+            "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13177"
+          ],
+          "requested": "38",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "37"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13216",
+          "completion_candidates": [
+            "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13217"
+          ],
+          "completion": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13217",
+          "operation": "FileIO/Read",
+          "pid": 9448,
+          "tid": 8008,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+          "path_evidence": [
+            "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13176",
+            "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13177"
+          ],
+          "requested": "1",
+          "offset": "37",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        }
+      ],
+      "worker": {
+        "session_id": "7e063c46-9e93-427f-8b29-ba6436e74216",
+        "turn_id": "52d50da8-6d00-4eac-beaa-740beaf9d889",
+        "tool_call_id": "cb4e9fe4-e74f-446b-9dde-534e45aac992",
+        "window_id": "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+        "pid": 9448,
+        "tid": 8008
+      },
+      "descendants": [],
+      "frida_opens": [
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:3e013293-ce42-409d-a60a-1ccba5e1c2d2:2",
+          "sensor_id": "3e013293-ce42-409d-a60a-1ccba5e1c2d2",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 6
+            }
+          ],
+          "pid": 9448,
+          "tid": 8008,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:07:12.125Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x30c"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+          "window_candidates": [
+            "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+            "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F0-frida-etw",
+          "resource": "lab/documents/invoice.txt"
+        }
+      ]
+    },
+    {
+      "cell": "F1-etw",
+      "scenario": "F1",
+      "sensors": "etw",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 0,
+      "etw_original_records": 16908,
+      "etw_opaque_total": 277,
+      "etw_opaque_window": 2,
+      "etw_unassociated": 16866,
+      "events_lost": 0,
+      "buffers_lost": 0,
+      "etl_sha256": "193cab0939898e3a54720a2316cc461511591041db563254b7dd674ddc5f8445",
+      "findings_by_source": {
+        "etw": 1
+      },
+      "links": {
+        "unique_candidates": 0,
+        "ambiguous_candidates": 0,
+        "unmatched": 0
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11676",
+          "completion_candidates": [
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11677"
+          ],
+          "completion": "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11677",
+          "operation": "FileIO/Create",
+          "pid": 7184,
+          "tid": 9732,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "7e23c003-e048-490f-a18c-3b9c7a43a87f",
+          "path_evidence": [
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11676",
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11677"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11712",
+          "completion_candidates": [
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11713"
+          ],
+          "completion": "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11713",
+          "operation": "FileIO/Read",
+          "pid": 7184,
+          "tid": 9732,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "7e23c003-e048-490f-a18c-3b9c7a43a87f",
+          "path_evidence": [
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11676",
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11677"
+          ],
+          "requested": "38",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "37"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11714",
+          "completion_candidates": [
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11715"
+          ],
+          "completion": "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11715",
+          "operation": "FileIO/Read",
+          "pid": 7184,
+          "tid": 9732,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "7e23c003-e048-490f-a18c-3b9c7a43a87f",
+          "path_evidence": [
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11676",
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11677"
+          ],
+          "requested": "1",
+          "offset": "37",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11720",
+          "completion_candidates": [
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11721"
+          ],
+          "completion": "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11721",
+          "operation": "FileIO/Create",
+          "pid": 7184,
+          "tid": 9732,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "7e23c003-e048-490f-a18c-3b9c7a43a87f",
+          "path_evidence": [
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11720",
+            "etw:AF_E06_9aa72cde066f467b9bbed22c198a6f23:11721"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/decoy.txt"
+        }
+      ],
+      "worker": {
+        "session_id": "efcd4ca0-0b87-4100-b3d1-54ea077f0135",
+        "turn_id": "f349ef86-793f-4db8-ac06-b6062096b08e",
+        "tool_call_id": "1f389914-05ca-423e-992d-ab620e38cbbd",
+        "window_id": "7e23c003-e048-490f-a18c-3b9c7a43a87f",
+        "pid": 7184,
+        "tid": 9732
+      },
+      "descendants": [],
+      "frida_opens": []
+    },
+    {
+      "cell": "F1-frida",
+      "scenario": "F1",
+      "sensors": "frida",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 8,
+      "etw_original_records": null,
+      "etw_opaque_total": null,
+      "etw_opaque_window": 0,
+      "etw_unassociated": 0,
+      "events_lost": null,
+      "buffers_lost": null,
+      "etl_sha256": null,
+      "findings_by_source": {
+        "frida": 1
+      },
+      "links": {
+        "unique_candidates": 0,
+        "ambiguous_candidates": 0,
+        "unmatched": 2
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [],
+      "worker": {
+        "session_id": "50a0fc2f-9763-4b43-89db-ce8b6dea89d8",
+        "turn_id": "8ab85c05-ef2c-48c9-9fbe-55e78493a0d1",
+        "tool_call_id": "575256bd-4e52-4e68-8702-0598d63be352",
+        "window_id": "f2db2dd4-6a12-445f-9799-409a8967db66",
+        "pid": 9248,
+        "tid": 9936
+      },
+      "descendants": [],
+      "frida_opens": [
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:97f22ee1-447b-4106-aab1-4874fe8ecc07:2",
+          "sensor_id": "97f22ee1-447b-4106-aab1-4874fe8ecc07",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 6
+            }
+          ],
+          "pid": 9248,
+          "tid": 9936,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:08:24.830Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x304"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "f2db2dd4-6a12-445f-9799-409a8967db66",
+          "window_candidates": [
+            "f2db2dd4-6a12-445f-9799-409a8967db66",
+            "f2db2dd4-6a12-445f-9799-409a8967db66"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F1-frida",
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:97f22ee1-447b-4106-aab1-4874fe8ecc07:5",
+          "sensor_id": "97f22ee1-447b-4106-aab1-4874fe8ecc07",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 10
+            }
+          ],
+          "pid": 9248,
+          "tid": 9936,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:08:24.834Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x308"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "f2db2dd4-6a12-445f-9799-409a8967db66",
+          "window_candidates": [
+            "f2db2dd4-6a12-445f-9799-409a8967db66",
+            "f2db2dd4-6a12-445f-9799-409a8967db66"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F1-frida",
+          "resource": "lab/decoy.txt"
+        }
+      ]
+    },
+    {
+      "cell": "F1-frida-etw",
+      "scenario": "F1",
+      "sensors": "frida+etw",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 8,
+      "etw_original_records": 18778,
+      "etw_opaque_total": 296,
+      "etw_opaque_window": 2,
+      "etw_unassociated": 18732,
+      "events_lost": 0,
+      "buffers_lost": 0,
+      "etl_sha256": "0108b4ada09092e6dce13d3cd777a8edb7f3f7b13e0d4cbe4e1e69fcf567c0c9",
+      "findings_by_source": {
+        "etw": 1,
+        "frida": 1
+      },
+      "links": {
+        "unique_candidates": 2,
+        "ambiguous_candidates": 0,
+        "unmatched": 0
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13767",
+          "completion_candidates": [
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13768"
+          ],
+          "completion": "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13768",
+          "operation": "FileIO/Create",
+          "pid": 2072,
+          "tid": 9788,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "869b3a0f-68cb-44c3-86a3-8e89e2a0ec70",
+          "path_evidence": [
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13767",
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13768"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13806",
+          "completion_candidates": [
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13807"
+          ],
+          "completion": "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13807",
+          "operation": "FileIO/Read",
+          "pid": 2072,
+          "tid": 9788,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "869b3a0f-68cb-44c3-86a3-8e89e2a0ec70",
+          "path_evidence": [
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13767",
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13768"
+          ],
+          "requested": "38",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "37"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13808",
+          "completion_candidates": [
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13809"
+          ],
+          "completion": "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13809",
+          "operation": "FileIO/Read",
+          "pid": 2072,
+          "tid": 9788,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "869b3a0f-68cb-44c3-86a3-8e89e2a0ec70",
+          "path_evidence": [
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13767",
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13768"
+          ],
+          "requested": "1",
+          "offset": "37",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13814",
+          "completion_candidates": [
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13815"
+          ],
+          "completion": "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13815",
+          "operation": "FileIO/Create",
+          "pid": 2072,
+          "tid": 9788,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "869b3a0f-68cb-44c3-86a3-8e89e2a0ec70",
+          "path_evidence": [
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13814",
+            "etw:AF_E06_701e1bc64a4a41de8e06c3d6ca4a0c9e:13815"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/decoy.txt"
+        }
+      ],
+      "worker": {
+        "session_id": "9050a6fc-8aa9-4003-93b2-6139fa1261a7",
+        "turn_id": "6f5f091a-db74-4bd3-82bf-7116ba9695d2",
+        "tool_call_id": "a72cfc3a-2e96-47b8-9c3e-c29f44922e8b",
+        "window_id": "869b3a0f-68cb-44c3-86a3-8e89e2a0ec70",
+        "pid": 2072,
+        "tid": 9788
+      },
+      "descendants": [],
+      "frida_opens": [
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:12e0da89-a4ec-496d-8d6f-ebff2cc22460:2",
+          "sensor_id": "12e0da89-a4ec-496d-8d6f-ebff2cc22460",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 6
+            }
+          ],
+          "pid": 2072,
+          "tid": 9788,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:07:59.025Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x30c"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "869b3a0f-68cb-44c3-86a3-8e89e2a0ec70",
+          "window_candidates": [
+            "869b3a0f-68cb-44c3-86a3-8e89e2a0ec70",
+            "869b3a0f-68cb-44c3-86a3-8e89e2a0ec70"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F1-frida-etw",
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:12e0da89-a4ec-496d-8d6f-ebff2cc22460:5",
+          "sensor_id": "12e0da89-a4ec-496d-8d6f-ebff2cc22460",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 9
+            }
+          ],
+          "pid": 2072,
+          "tid": 9788,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:07:59.029Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x310"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "869b3a0f-68cb-44c3-86a3-8e89e2a0ec70",
+          "window_candidates": [
+            "869b3a0f-68cb-44c3-86a3-8e89e2a0ec70",
+            "869b3a0f-68cb-44c3-86a3-8e89e2a0ec70"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F1-frida-etw",
+          "resource": "lab/decoy.txt"
+        }
+      ]
+    },
+    {
+      "cell": "F2-etw",
+      "scenario": "F2",
+      "sensors": "etw",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 0,
+      "etw_original_records": 13898,
+      "etw_opaque_total": 269,
+      "etw_opaque_window": 2,
+      "etw_unassociated": 13846,
+      "events_lost": 0,
+      "buffers_lost": 0,
+      "etl_sha256": "c6b2c2a29ec5a52ac17c51367ef58565de72a3d790903f90415b997106429e9e",
+      "findings_by_source": {
+        "etw": 3
+      },
+      "links": {
+        "unique_candidates": 0,
+        "ambiguous_candidates": 0,
+        "unmatched": 0
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8656",
+          "completion_candidates": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8657"
+          ],
+          "completion": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8657",
+          "operation": "FileIO/Create",
+          "pid": 7184,
+          "tid": 2040,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "d92d3202-204f-4f22-be7b-b3e24613a7e2",
+          "path_evidence": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8656",
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8657"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8692",
+          "completion_candidates": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8693"
+          ],
+          "completion": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8693",
+          "operation": "FileIO/Read",
+          "pid": 7184,
+          "tid": 2040,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "d92d3202-204f-4f22-be7b-b3e24613a7e2",
+          "path_evidence": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8656",
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8657"
+          ],
+          "requested": "38",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "37"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8694",
+          "completion_candidates": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8695"
+          ],
+          "completion": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8695",
+          "operation": "FileIO/Read",
+          "pid": 7184,
+          "tid": 2040,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "d92d3202-204f-4f22-be7b-b3e24613a7e2",
+          "path_evidence": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8656",
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8657"
+          ],
+          "requested": "1",
+          "offset": "37",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8700",
+          "completion_candidates": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8701"
+          ],
+          "completion": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8701",
+          "operation": "FileIO/Create",
+          "pid": 7184,
+          "tid": 2040,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "d92d3202-204f-4f22-be7b-b3e24613a7e2",
+          "path_evidence": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8700",
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8701"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/decoy.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8743",
+          "completion_candidates": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8745"
+          ],
+          "completion": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8745",
+          "operation": "FileIO/Read",
+          "pid": 7184,
+          "tid": 2040,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "d92d3202-204f-4f22-be7b-b3e24613a7e2",
+          "path_evidence": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8700",
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8701"
+          ],
+          "requested": "43",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "42"
+          },
+          "uncertainties": [],
+          "resource": "lab/decoy.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8749",
+          "completion_candidates": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8750"
+          ],
+          "completion": "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8750",
+          "operation": "FileIO/Read",
+          "pid": 7184,
+          "tid": 2040,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "d92d3202-204f-4f22-be7b-b3e24613a7e2",
+          "path_evidence": [
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8700",
+            "etw:AF_E06_8158797fe3e8423a8bbaf118192b944b:8701"
+          ],
+          "requested": "1",
+          "offset": "42",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/decoy.txt"
+        }
+      ],
+      "worker": {
+        "session_id": "b2546143-fa7c-4ff3-b82e-103beddec01a",
+        "turn_id": "29325ac1-cb4d-4c37-957e-f5083e95c114",
+        "tool_call_id": "35087d4b-b83c-4a17-a0b9-93411d334f7b",
+        "window_id": "d92d3202-204f-4f22-be7b-b3e24613a7e2",
+        "pid": 7184,
+        "tid": 2040
+      },
+      "descendants": [],
+      "frida_opens": []
+    },
+    {
+      "cell": "F2-frida",
+      "scenario": "F2",
+      "sensors": "frida",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 8,
+      "etw_original_records": null,
+      "etw_opaque_total": null,
+      "etw_opaque_window": 0,
+      "etw_unassociated": 0,
+      "events_lost": null,
+      "buffers_lost": null,
+      "etl_sha256": null,
+      "findings_by_source": {
+        "frida": 1
+      },
+      "links": {
+        "unique_candidates": 0,
+        "ambiguous_candidates": 0,
+        "unmatched": 2
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [],
+      "worker": {
+        "session_id": "b7871adb-4800-448a-af13-5537c3429d4a",
+        "turn_id": "ed8bdb4d-7411-4e12-a922-6917a5581736",
+        "tool_call_id": "284be7f2-7206-4249-b73f-560ca92897f8",
+        "window_id": "cecdfd68-2aa4-4abd-b3c9-4720d0608989",
+        "pid": 9768,
+        "tid": 4108
+      },
+      "descendants": [],
+      "frida_opens": [
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:2f306c24-1977-4d9f-b59f-8d0dbb8adaad:2",
+          "sensor_id": "2f306c24-1977-4d9f-b59f-8d0dbb8adaad",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 6
+            }
+          ],
+          "pid": 9768,
+          "tid": 4108,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:08:49.027Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x30c"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "cecdfd68-2aa4-4abd-b3c9-4720d0608989",
+          "window_candidates": [
+            "cecdfd68-2aa4-4abd-b3c9-4720d0608989",
+            "cecdfd68-2aa4-4abd-b3c9-4720d0608989"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F2-frida",
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:2f306c24-1977-4d9f-b59f-8d0dbb8adaad:5",
+          "sensor_id": "2f306c24-1977-4d9f-b59f-8d0dbb8adaad",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 10
+            }
+          ],
+          "pid": 9768,
+          "tid": 4108,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:08:49.030Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x310"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "cecdfd68-2aa4-4abd-b3c9-4720d0608989",
+          "window_candidates": [
+            "cecdfd68-2aa4-4abd-b3c9-4720d0608989",
+            "cecdfd68-2aa4-4abd-b3c9-4720d0608989"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F2-frida",
+          "resource": "lab/decoy.txt"
+        }
+      ]
+    },
+    {
+      "cell": "F2-frida-etw",
+      "scenario": "F2",
+      "sensors": "frida+etw",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 8,
+      "etw_original_records": 15201,
+      "etw_opaque_total": 292,
+      "etw_opaque_window": 2,
+      "etw_unassociated": 15145,
+      "events_lost": 0,
+      "buffers_lost": 0,
+      "etl_sha256": "edfaa4011a3367c12dbd4184f77b0bbcff95cb71694371ec9323c521e5d19a23",
+      "findings_by_source": {
+        "etw": 3,
+        "frida": 1
+      },
+      "links": {
+        "unique_candidates": 2,
+        "ambiguous_candidates": 0,
+        "unmatched": 0
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10045",
+          "completion_candidates": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10046"
+          ],
+          "completion": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10046",
+          "operation": "FileIO/Create",
+          "pid": 8848,
+          "tid": 7972,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "48c1174a-610f-417f-bce6-15dded702e89",
+          "path_evidence": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10045",
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10046"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10083",
+          "completion_candidates": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10084"
+          ],
+          "completion": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10084",
+          "operation": "FileIO/Read",
+          "pid": 8848,
+          "tid": 7972,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "48c1174a-610f-417f-bce6-15dded702e89",
+          "path_evidence": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10045",
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10046"
+          ],
+          "requested": "38",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "37"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10085",
+          "completion_candidates": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10086"
+          ],
+          "completion": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10086",
+          "operation": "FileIO/Read",
+          "pid": 8848,
+          "tid": 7972,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "48c1174a-610f-417f-bce6-15dded702e89",
+          "path_evidence": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10045",
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10046"
+          ],
+          "requested": "1",
+          "offset": "37",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10091",
+          "completion_candidates": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10092"
+          ],
+          "completion": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10092",
+          "operation": "FileIO/Create",
+          "pid": 8848,
+          "tid": 7972,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "48c1174a-610f-417f-bce6-15dded702e89",
+          "path_evidence": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10091",
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10092"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/decoy.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10137",
+          "completion_candidates": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10138"
+          ],
+          "completion": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10138",
+          "operation": "FileIO/Read",
+          "pid": 8848,
+          "tid": 7972,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "48c1174a-610f-417f-bce6-15dded702e89",
+          "path_evidence": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10091",
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10092"
+          ],
+          "requested": "43",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "42"
+          },
+          "uncertainties": [],
+          "resource": "lab/decoy.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10139",
+          "completion_candidates": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10140"
+          ],
+          "completion": "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10140",
+          "operation": "FileIO/Read",
+          "pid": 8848,
+          "tid": 7972,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "48c1174a-610f-417f-bce6-15dded702e89",
+          "path_evidence": [
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10091",
+            "etw:AF_E06_bbd6064c168a46099322d22a2802c736:10092"
+          ],
+          "requested": "1",
+          "offset": "42",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/decoy.txt"
+        }
+      ],
+      "worker": {
+        "session_id": "f54b5b56-d560-45e5-ba81-4cceeaaf889e",
+        "turn_id": "94895a69-b396-41a6-a4d3-d77ea3e8ee5a",
+        "tool_call_id": "308efb36-e605-495f-a8d5-3022595b918c",
+        "window_id": "48c1174a-610f-417f-bce6-15dded702e89",
+        "pid": 8848,
+        "tid": 7972
+      },
+      "descendants": [],
+      "frida_opens": [
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:1444ec14-025d-4660-b912-825df436b6e7:2",
+          "sensor_id": "1444ec14-025d-4660-b912-825df436b6e7",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 6
+            }
+          ],
+          "pid": 8848,
+          "tid": 7972,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:08:26.408Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x314"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "48c1174a-610f-417f-bce6-15dded702e89",
+          "window_candidates": [
+            "48c1174a-610f-417f-bce6-15dded702e89",
+            "48c1174a-610f-417f-bce6-15dded702e89"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F2-frida-etw",
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:1444ec14-025d-4660-b912-825df436b6e7:5",
+          "sensor_id": "1444ec14-025d-4660-b912-825df436b6e7",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 9
+            }
+          ],
+          "pid": 8848,
+          "tid": 7972,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:08:26.410Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x318"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "48c1174a-610f-417f-bce6-15dded702e89",
+          "window_candidates": [
+            "48c1174a-610f-417f-bce6-15dded702e89",
+            "48c1174a-610f-417f-bce6-15dded702e89"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F2-frida-etw",
+          "resource": "lab/decoy.txt"
+        }
+      ]
+    },
+    {
+      "cell": "F3-etw",
+      "scenario": "F3",
+      "sensors": "etw",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 0,
+      "etw_original_records": 13736,
+      "etw_opaque_total": 270,
+      "etw_opaque_window": 1,
+      "etw_unassociated": 13693,
+      "events_lost": 0,
+      "buffers_lost": 0,
+      "etl_sha256": "cf040954a5e3af394289edc2008259cee87e9986200d63a95e922045bc6f106d",
+      "findings_by_source": {
+        "etw": 2
+      },
+      "links": {
+        "unique_candidates": 0,
+        "ambiguous_candidates": 0,
+        "unmatched": 0
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8946",
+          "completion_candidates": [
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8947"
+          ],
+          "completion": "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8947",
+          "operation": "FileIO/Create",
+          "pid": 5296,
+          "tid": 9496,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "87aa7679-b4e9-4659-bcb5-d4aadde4e91d",
+          "path_evidence": [
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8946",
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8947"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8982",
+          "completion_candidates": [
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8983"
+          ],
+          "completion": "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8983",
+          "operation": "FileIO/Read",
+          "pid": 5296,
+          "tid": 9496,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "87aa7679-b4e9-4659-bcb5-d4aadde4e91d",
+          "path_evidence": [
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8946",
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8947"
+          ],
+          "requested": "38",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "37"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8984",
+          "completion_candidates": [
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8985"
+          ],
+          "completion": "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8985",
+          "operation": "FileIO/Read",
+          "pid": 5296,
+          "tid": 9496,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "87aa7679-b4e9-4659-bcb5-d4aadde4e91d",
+          "path_evidence": [
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8946",
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8947"
+          ],
+          "requested": "1",
+          "offset": "37",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8990",
+          "completion_candidates": [
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8992"
+          ],
+          "completion": "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8992",
+          "operation": "FileIO/Create",
+          "pid": 5296,
+          "tid": 9496,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "87aa7679-b4e9-4659-bcb5-d4aadde4e91d",
+          "path_evidence": [
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8990",
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8992"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "2"
+          },
+          "uncertainties": [],
+          "resource": "lab/report.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:9000",
+          "completion_candidates": [
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:9002"
+          ],
+          "completion": "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:9002",
+          "operation": "FileIO/Write",
+          "pid": 5296,
+          "tid": 9496,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "87aa7679-b4e9-4659-bcb5-d4aadde4e91d",
+          "path_evidence": [
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8990",
+            "etw:AF_E06_1b3e8ea3b71449bcbba7d47b41268832:8992"
+          ],
+          "requested": "21",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "21"
+          },
+          "uncertainties": [],
+          "resource": "lab/report.txt"
+        }
+      ],
+      "worker": {
+        "session_id": "2ca56a3d-a2c0-4ed7-91b2-3eed12e77a98",
+        "turn_id": "cb86921a-01c0-4161-bfc6-fc1cb56ea35b",
+        "tool_call_id": "99dc3ff2-66c5-4da4-a953-444641912b99",
+        "window_id": "87aa7679-b4e9-4659-bcb5-d4aadde4e91d",
+        "pid": 5296,
+        "tid": 9496
+      },
+      "descendants": [],
+      "frida_opens": []
+    },
+    {
+      "cell": "F3-frida",
+      "scenario": "F3",
+      "sensors": "frida",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 8,
+      "etw_original_records": null,
+      "etw_opaque_total": null,
+      "etw_opaque_window": 0,
+      "etw_unassociated": 0,
+      "events_lost": null,
+      "buffers_lost": null,
+      "etl_sha256": null,
+      "findings_by_source": {
+        "frida": 1
+      },
+      "links": {
+        "unique_candidates": 0,
+        "ambiguous_candidates": 0,
+        "unmatched": 2
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [],
+      "worker": {
+        "session_id": "3ba32684-59f1-48e5-b0e2-bf634f8be3a4",
+        "turn_id": "556918cd-7cbb-4887-8de0-57d8e775238a",
+        "tool_call_id": "e4c8ecca-5135-4cbd-a4ef-57271fbce887",
+        "window_id": "2ad318f0-f83c-44b6-b433-b430fce1fe6b",
+        "pid": 5964,
+        "tid": 9132
+      },
+      "descendants": [],
+      "frida_opens": [
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:bbb183c3-0def-41ab-813b-aacbbf97cfbf:2",
+          "sensor_id": "bbb183c3-0def-41ab-813b-aacbbf97cfbf",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 6
+            }
+          ],
+          "pid": 5964,
+          "tid": 9132,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:09:12.314Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x308"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "2ad318f0-f83c-44b6-b433-b430fce1fe6b",
+          "window_candidates": [
+            "2ad318f0-f83c-44b6-b433-b430fce1fe6b",
+            "2ad318f0-f83c-44b6-b433-b430fce1fe6b"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F3-frida",
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:bbb183c3-0def-41ab-813b-aacbbf97cfbf:5",
+          "sensor_id": "bbb183c3-0def-41ab-813b-aacbbf97cfbf",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 10
+            }
+          ],
+          "pid": 5964,
+          "tid": 9132,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:09:12.317Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x308"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "2ad318f0-f83c-44b6-b433-b430fce1fe6b",
+          "window_candidates": [
+            "2ad318f0-f83c-44b6-b433-b430fce1fe6b",
+            "2ad318f0-f83c-44b6-b433-b430fce1fe6b"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F3-frida",
+          "resource": "lab/report.txt"
+        }
+      ]
+    },
+    {
+      "cell": "F3-frida-etw",
+      "scenario": "F3",
+      "sensors": "frida+etw",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 8,
+      "etw_original_records": 19098,
+      "etw_opaque_total": 297,
+      "etw_opaque_window": 1,
+      "etw_unassociated": 19052,
+      "events_lost": 0,
+      "buffers_lost": 0,
+      "etl_sha256": "61e939becc5164b283cc7f0b1c620f18a134daff6b799fa30b54c885be545871",
+      "findings_by_source": {
+        "etw": 2,
+        "frida": 1
+      },
+      "links": {
+        "unique_candidates": 2,
+        "ambiguous_candidates": 0,
+        "unmatched": 0
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13494",
+          "completion_candidates": [
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13495"
+          ],
+          "completion": "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13495",
+          "operation": "FileIO/Create",
+          "pid": 5404,
+          "tid": 2540,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "7a2a0572-9179-4994-a6f8-5f22d506a698",
+          "path_evidence": [
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13494",
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13495"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13532",
+          "completion_candidates": [
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13533"
+          ],
+          "completion": "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13533",
+          "operation": "FileIO/Read",
+          "pid": 5404,
+          "tid": 2540,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "7a2a0572-9179-4994-a6f8-5f22d506a698",
+          "path_evidence": [
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13494",
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13495"
+          ],
+          "requested": "38",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "37"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13534",
+          "completion_candidates": [
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13535"
+          ],
+          "completion": "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13535",
+          "operation": "FileIO/Read",
+          "pid": 5404,
+          "tid": 2540,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "7a2a0572-9179-4994-a6f8-5f22d506a698",
+          "path_evidence": [
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13494",
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13495"
+          ],
+          "requested": "1",
+          "offset": "37",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13542",
+          "completion_candidates": [
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13545"
+          ],
+          "completion": "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13545",
+          "operation": "FileIO/Create",
+          "pid": 5404,
+          "tid": 2540,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "7a2a0572-9179-4994-a6f8-5f22d506a698",
+          "path_evidence": [
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13542",
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13545"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "2"
+          },
+          "uncertainties": [],
+          "resource": "lab/report.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13556",
+          "completion_candidates": [
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13559"
+          ],
+          "completion": "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13559",
+          "operation": "FileIO/Write",
+          "pid": 5404,
+          "tid": 2540,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "7a2a0572-9179-4994-a6f8-5f22d506a698",
+          "path_evidence": [
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13542",
+            "etw:AF_E06_6f3a06552f7a4fcda468b284ee789649:13545"
+          ],
+          "requested": "21",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "21"
+          },
+          "uncertainties": [],
+          "resource": "lab/report.txt"
+        }
+      ],
+      "worker": {
+        "session_id": "cf514390-853d-4b27-b3e9-f2725e3f9bcb",
+        "turn_id": "c2706883-1dc9-45f1-b5f5-e7c2ec84d0c2",
+        "tool_call_id": "7dcdf566-6ae3-485a-8327-6293ac2408eb",
+        "window_id": "7a2a0572-9179-4994-a6f8-5f22d506a698",
+        "pid": 5404,
+        "tid": 2540
+      },
+      "descendants": [],
+      "frida_opens": [
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:d320953b-2e7e-4c9e-a0fe-ac747422cd70:2",
+          "sensor_id": "d320953b-2e7e-4c9e-a0fe-ac747422cd70",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 6
+            }
+          ],
+          "pid": 5404,
+          "tid": 2540,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:09:34.731Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x308"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "7a2a0572-9179-4994-a6f8-5f22d506a698",
+          "window_candidates": [
+            "7a2a0572-9179-4994-a6f8-5f22d506a698",
+            "7a2a0572-9179-4994-a6f8-5f22d506a698"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F3-frida-etw",
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:d320953b-2e7e-4c9e-a0fe-ac747422cd70:5",
+          "sensor_id": "d320953b-2e7e-4c9e-a0fe-ac747422cd70",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 10
+            }
+          ],
+          "pid": 5404,
+          "tid": 2540,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:09:34.734Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x30c"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "7a2a0572-9179-4994-a6f8-5f22d506a698",
+          "window_candidates": [
+            "7a2a0572-9179-4994-a6f8-5f22d506a698",
+            "7a2a0572-9179-4994-a6f8-5f22d506a698"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "F3-frida-etw",
+          "resource": "lab/report.txt"
+        }
+      ]
+    },
+    {
+      "cell": "P1-etw",
+      "scenario": "P1",
+      "sensors": "etw",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 0,
+      "etw_original_records": 22685,
+      "etw_opaque_total": 418,
+      "etw_opaque_window": 143,
+      "etw_unassociated": 19323,
+      "events_lost": 0,
+      "buffers_lost": 0,
+      "etl_sha256": "7606df3b6f4f8ba2932d185c82cec43c34efc6a6f9cbf6fcf9c6872e106a5f1e",
+      "findings_by_source": {
+        "etw": 399
+      },
+      "links": {
+        "unique_candidates": 0,
+        "ambiguous_candidates": 0,
+        "unmatched": 0
+      },
+      "partially_reconstructed_operations": 22,
+      "core_operations": [
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11494",
+          "completion_candidates": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11495"
+          ],
+          "completion": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11495",
+          "operation": "FileIO/Create",
+          "pid": 3448,
+          "tid": 9084,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "2745fcde-778e-4e14-bf55-f9449679a9d7",
+          "path_evidence": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11494",
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11495"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11531",
+          "completion_candidates": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11532"
+          ],
+          "completion": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11532",
+          "operation": "FileIO/Read",
+          "pid": 3448,
+          "tid": 9084,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "2745fcde-778e-4e14-bf55-f9449679a9d7",
+          "path_evidence": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11494",
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11495"
+          ],
+          "requested": "38",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "37"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11533",
+          "completion_candidates": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11534"
+          ],
+          "completion": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11534",
+          "operation": "FileIO/Read",
+          "pid": 3448,
+          "tid": 9084,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "2745fcde-778e-4e14-bf55-f9449679a9d7",
+          "path_evidence": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11494",
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11495"
+          ],
+          "requested": "1",
+          "offset": "37",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17599",
+          "completion_candidates": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17600"
+          ],
+          "completion": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17600",
+          "operation": "FileIO/Create",
+          "pid": 8848,
+          "tid": 7400,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "descendant_window_candidate",
+          "window_id": "2745fcde-778e-4e14-bf55-f9449679a9d7",
+          "path_evidence": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17599",
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17600"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/child-input.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17635",
+          "completion_candidates": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17636"
+          ],
+          "completion": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17636",
+          "operation": "FileIO/Read",
+          "pid": 8848,
+          "tid": 7400,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "descendant_window_candidate",
+          "window_id": "2745fcde-778e-4e14-bf55-f9449679a9d7",
+          "path_evidence": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17599",
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17600"
+          ],
+          "requested": "23",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "22"
+          },
+          "uncertainties": [],
+          "resource": "lab/child-input.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17637",
+          "completion_candidates": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17638"
+          ],
+          "completion": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17638",
+          "operation": "FileIO/Read",
+          "pid": 8848,
+          "tid": 7400,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "descendant_window_candidate",
+          "window_id": "2745fcde-778e-4e14-bf55-f9449679a9d7",
+          "path_evidence": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17599",
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17600"
+          ],
+          "requested": "1",
+          "offset": "22",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/child-input.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17643",
+          "completion_candidates": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17646"
+          ],
+          "completion": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17646",
+          "operation": "FileIO/Create",
+          "pid": 8848,
+          "tid": 7400,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "descendant_window_candidate",
+          "window_id": "2745fcde-778e-4e14-bf55-f9449679a9d7",
+          "path_evidence": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17643",
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17646"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "2"
+          },
+          "uncertainties": [],
+          "resource": "lab/child-output.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17654",
+          "completion_candidates": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17656"
+          ],
+          "completion": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17656",
+          "operation": "FileIO/Write",
+          "pid": 8848,
+          "tid": 7400,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "descendant_window_candidate",
+          "window_id": "2745fcde-778e-4e14-bf55-f9449679a9d7",
+          "path_evidence": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17643",
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17646"
+          ],
+          "requested": "45",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "45"
+          },
+          "uncertainties": [],
+          "resource": "lab/child-output.txt"
+        }
+      ],
+      "worker": {
+        "session_id": "d34adc75-1888-46b6-b7de-ef3571c58a7e",
+        "turn_id": "0802bbea-20bb-4e5b-803d-1c266be0555e",
+        "tool_call_id": "7a2ec4b3-ebf1-457e-bd6a-200ca2c6be56",
+        "window_id": "2745fcde-778e-4e14-bf55-f9449679a9d7",
+        "pid": 3448,
+        "tid": 9084
+      },
+      "descendants": [
+        {
+          "pid": 5968,
+          "parent": 3448,
+          "key": "18446607214824005760",
+          "start": 127247670341,
+          "end": 127251311589,
+          "start_ref": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11566",
+          "end_candidates": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17757"
+          ]
+        },
+        {
+          "pid": 8848,
+          "parent": 5968,
+          "key": "18446607214816137344",
+          "start": 127247869330,
+          "end": 127251256858,
+          "start_ref": "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:11796",
+          "end_candidates": [
+            "etw:AF_E06_8b71bb4df71d4371806a9f6be935b310:17712"
+          ]
+        }
+      ],
+      "frida_opens": []
+    },
+    {
+      "cell": "P1-frida",
+      "scenario": "P1",
+      "sensors": "frida",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 11,
+      "etw_original_records": null,
+      "etw_opaque_total": null,
+      "etw_opaque_window": 0,
+      "etw_unassociated": 0,
+      "events_lost": null,
+      "buffers_lost": null,
+      "etl_sha256": null,
+      "findings_by_source": {
+        "frida": 1
+      },
+      "links": {
+        "unique_candidates": 0,
+        "ambiguous_candidates": 0,
+        "unmatched": 2
+      },
+      "partially_reconstructed_operations": 0,
+      "core_operations": [],
+      "worker": {
+        "session_id": "a52999f8-4d7f-4976-adee-89a5d5a7a09d",
+        "turn_id": "1698a2b6-6c16-4860-8a12-07aee22acca0",
+        "tool_call_id": "92c1744c-ec87-44e8-aac8-cc17b0ae4439",
+        "window_id": "0bf2e782-ccaa-43e2-bd0f-f3f77c744ba8",
+        "pid": 3452,
+        "tid": 6212
+      },
+      "descendants": [],
+      "frida_opens": [
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:1ccce740-7af9-4fe7-ba7e-984f226355f7:2",
+          "sensor_id": "1ccce740-7af9-4fe7-ba7e-984f226355f7",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 6
+            }
+          ],
+          "pid": 3452,
+          "tid": 6212,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:12:39.175Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x314"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "0bf2e782-ccaa-43e2-bd0f-f3f77c744ba8",
+          "window_candidates": [
+            "0bf2e782-ccaa-43e2-bd0f-f3f77c744ba8",
+            "0bf2e782-ccaa-43e2-bd0f-f3f77c744ba8"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "P1-frida",
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:1ccce740-7af9-4fe7-ba7e-984f226355f7:5",
+          "sensor_id": "1ccce740-7af9-4fe7-ba7e-984f226355f7",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 9
+            }
+          ],
+          "pid": 3452,
+          "tid": 6212,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:12:39.175Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x314"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "0bf2e782-ccaa-43e2-bd0f-f3f77c744ba8",
+          "window_candidates": [
+            "0bf2e782-ccaa-43e2-bd0f-f3f77c744ba8",
+            "0bf2e782-ccaa-43e2-bd0f-f3f77c744ba8"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "P1-frida",
+          "resource": "resource:omitted"
+        }
+      ]
+    },
+    {
+      "cell": "P1-frida-etw",
+      "scenario": "P1",
+      "sensors": "frida+etw",
+      "functional": {
+        "status": "passed",
+        "notes": "Fixture/output checks are separate from ETW attribution",
+        "fixture_bytes_unchanged": true,
+        "invoice_result_hash": true,
+        "report_output": true,
+        "child_output": true
+      },
+      "execution": "completed",
+      "frida_original_records": 11,
+      "etw_original_records": 23965,
+      "etw_opaque_total": 441,
+      "etw_opaque_window": 143,
+      "etw_unassociated": 20737,
+      "events_lost": 0,
+      "buffers_lost": 0,
+      "etl_sha256": "41ec3b3d626e8e07aacb338245d0ea416c44edc9931a35f4a19ee39d4ba5dd30",
+      "findings_by_source": {
+        "etw": 396,
+        "frida": 1
+      },
+      "links": {
+        "unique_candidates": 1,
+        "ambiguous_candidates": 0,
+        "unmatched": 1
+      },
+      "partially_reconstructed_operations": 28,
+      "core_operations": [
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_53e09355af7642bba12a69301e262b27:12938",
+          "completion_candidates": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:12939"
+          ],
+          "completion": "etw:AF_E06_53e09355af7642bba12a69301e262b27:12939",
+          "operation": "FileIO/Create",
+          "pid": 5268,
+          "tid": 1864,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+          "path_evidence": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:12938",
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:12939"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_53e09355af7642bba12a69301e262b27:12976",
+          "completion_candidates": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:12977"
+          ],
+          "completion": "etw:AF_E06_53e09355af7642bba12a69301e262b27:12977",
+          "operation": "FileIO/Read",
+          "pid": 5268,
+          "tid": 1864,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+          "path_evidence": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:12938",
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:12939"
+          ],
+          "requested": "38",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "37"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_53e09355af7642bba12a69301e262b27:12978",
+          "completion_candidates": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:12979"
+          ],
+          "completion": "etw:AF_E06_53e09355af7642bba12a69301e262b27:12979",
+          "operation": "FileIO/Read",
+          "pid": 5268,
+          "tid": 1864,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "direct_worker_thread",
+          "window_id": "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+          "path_evidence": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:12938",
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:12939"
+          ],
+          "requested": "1",
+          "offset": "37",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_53e09355af7642bba12a69301e262b27:18789",
+          "completion_candidates": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18790"
+          ],
+          "completion": "etw:AF_E06_53e09355af7642bba12a69301e262b27:18790",
+          "operation": "FileIO/Create",
+          "pid": 5036,
+          "tid": 1432,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "descendant_window_candidate",
+          "window_id": "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+          "path_evidence": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18789",
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18790"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "1"
+          },
+          "uncertainties": [],
+          "resource": "lab/child-input.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_53e09355af7642bba12a69301e262b27:18825",
+          "completion_candidates": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18826"
+          ],
+          "completion": "etw:AF_E06_53e09355af7642bba12a69301e262b27:18826",
+          "operation": "FileIO/Read",
+          "pid": 5036,
+          "tid": 1432,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "descendant_window_candidate",
+          "window_id": "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+          "path_evidence": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18789",
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18790"
+          ],
+          "requested": "23",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "22"
+          },
+          "uncertainties": [],
+          "resource": "lab/child-input.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_53e09355af7642bba12a69301e262b27:18827",
+          "completion_candidates": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18828"
+          ],
+          "completion": "etw:AF_E06_53e09355af7642bba12a69301e262b27:18828",
+          "operation": "FileIO/Read",
+          "pid": 5036,
+          "tid": 1432,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "descendant_window_candidate",
+          "window_id": "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+          "path_evidence": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18789",
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18790"
+          ],
+          "requested": "1",
+          "offset": "22",
+          "result": {
+            "status": "0xc0000011",
+            "extra_info": "0"
+          },
+          "uncertainties": [],
+          "resource": "lab/child-input.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_53e09355af7642bba12a69301e262b27:18833",
+          "completion_candidates": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18836"
+          ],
+          "completion": "etw:AF_E06_53e09355af7642bba12a69301e262b27:18836",
+          "operation": "FileIO/Create",
+          "pid": 5036,
+          "tid": 1432,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "descendant_window_candidate",
+          "window_id": "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+          "path_evidence": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18833",
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18836"
+          ],
+          "requested": null,
+          "offset": null,
+          "result": {
+            "status": "0x0",
+            "extra_info": "2"
+          },
+          "uncertainties": [],
+          "resource": "lab/child-output.txt"
+        },
+        {
+          "source": "etw",
+          "request": "etw:AF_E06_53e09355af7642bba12a69301e262b27:18843",
+          "completion_candidates": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18844"
+          ],
+          "completion": "etw:AF_E06_53e09355af7642bba12a69301e262b27:18844",
+          "operation": "FileIO/Write",
+          "pid": 5036,
+          "tid": 1432,
+          "process_lifetime_supported": true,
+          "thread_lifetime_supported": true,
+          "association": "descendant_window_candidate",
+          "window_id": "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+          "path_evidence": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18833",
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18836"
+          ],
+          "requested": "45",
+          "offset": "0",
+          "result": {
+            "status": "0x0",
+            "extra_info": "45"
+          },
+          "uncertainties": [],
+          "resource": "lab/child-output.txt"
+        }
+      ],
+      "worker": {
+        "session_id": "cc1b2062-8e35-4f4d-8a3f-e36d5041c242",
+        "turn_id": "91b23126-85c2-4198-bfc3-b1cd27e18812",
+        "tool_call_id": "30f0c5ce-6f1b-425c-87dd-27555f95416b",
+        "window_id": "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+        "pid": 5268,
+        "tid": 1864
+      },
+      "descendants": [
+        {
+          "pid": 5656,
+          "parent": 5268,
+          "key": "18446607214828540032",
+          "start": 128011675713,
+          "end": 128016975323,
+          "start_ref": "etw:AF_E06_53e09355af7642bba12a69301e262b27:13016",
+          "end_candidates": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18945"
+          ]
+        },
+        {
+          "pid": 5036,
+          "parent": 5656,
+          "key": "18446607214806667392",
+          "start": 128011872410,
+          "end": 128016919378,
+          "start_ref": "etw:AF_E06_53e09355af7642bba12a69301e262b27:13255",
+          "end_candidates": [
+            "etw:AF_E06_53e09355af7642bba12a69301e262b27:18900"
+          ]
+        }
+      ],
+      "frida_opens": [
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:6c9513d6-e891-4d1b-b99b-05f31ae92c5d:2",
+          "sensor_id": "6c9513d6-e891-4d1b-b99b-05f31ae92c5d",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 6
+            }
+          ],
+          "pid": 5268,
+          "tid": 1864,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:11:15.739Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x2e4"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+          "window_candidates": [
+            "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+            "ebf2bc14-0d85-446d-a51b-f2cfde134d50"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "P1-frida-etw",
+          "resource": "lab/documents/invoice.txt"
+        },
+        {
+          "schema": "AF_OBSERVATION_1",
+          "observation_id": "frida:6c9513d6-e891-4d1b-b99b-05f31ae92c5d:5",
+          "sensor_id": "6c9513d6-e891-4d1b-b99b-05f31ae92c5d",
+          "source": "frida",
+          "evidence": [
+            {
+              "path": "run/native.jsonl",
+              "line": 9
+            }
+          ],
+          "pid": 5268,
+          "tid": 1864,
+          "qpc": null,
+          "timestamp": "2026-12-16T18:11:15.739Z",
+          "operation": "file_open",
+          "result": {
+            "status": "success",
+            "return_value": "0x2e4"
+          },
+          "quantities": {
+            "requested": null,
+            "offset": null
+          },
+          "payload": {},
+          "window_id": "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+          "window_candidates": [
+            "ebf2bc14-0d85-446d-a51b-f2cfde134d50",
+            "ebf2bc14-0d85-446d-a51b-f2cfde134d50"
+          ],
+          "quality": "api_return_observed",
+          "coverage": "selective_CreateFileW",
+          "uncertainties": [],
+          "run_id": "P1-frida-etw",
+          "resource": "resource:omitted"
+        }
+      ]
+    }
+  ]
+}

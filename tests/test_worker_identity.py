@@ -131,7 +131,7 @@ class ControllerIdentityGateTests(unittest.TestCase):
         from unittest.mock import patch
         from agentforensics.sensor.e05 import run_e05
         from agentforensics.sensor.controller import run_experiment
-        for module, run in [("agentforensics.sensor.e05", run_e05), ("agentforensics.sensor.controller", run_experiment)]:
+        for module, run in [("agentforensics.sensor.capture", run_e05), ("agentforensics.sensor.controller", run_experiment)]:
             with tempfile.TemporaryDirectory() as directory:
                 process = Mock(pid=100)
                 process.stdout = io.StringIO(json.dumps({"state": "worker_ready"})+'\n')

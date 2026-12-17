@@ -1,0 +1,3 @@
+# Finite Windows validation: CPython 3.12.10 x64, Windows 11 build 26300.
+# The Mac demo used CPython 3.14.4. This is a runtime constraint, not a full lock.
+frida==17.31.1

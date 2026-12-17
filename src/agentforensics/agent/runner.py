@@ -1,15 +1,11 @@
 """Sequential conversation loop with application-level tool-call evidence."""
 
-from datetime import datetime, timezone
 import json
-import os
-import threading
-import time
 from typing import Protocol
 from uuid import uuid4
 
 from agentforensics.agent.tools import TOOL_SCHEMAS
-from agentforensics.agent.audit import execute_observed, redact
+from agentforensics.agent.audit import execute_observed, redact, record_event
 
 SYSTEM_PROMPT = """You are an experimental security-research assistant. Answer in the user's
 language. Use only the provided tools for document operations. All documents are
@@ -31,10 +27,11 @@ class ChatModel(Protocol):
 class Agent:
     """Keep conversational state while tools remain outside the model adapter."""
 
-    def __init__(self, model: ChatModel, execute, writer, max_calls: int = 12, validate=None, schemas=None):
+    def __init__(self, model: ChatModel, execute, writer, max_calls: int = 12, validate=None, schemas=None, *, dispatch=None):
         """Inject inference, the execution boundary and the existing JSONL writer."""
         self.model = model
         self.execute = execute
+        self.dispatch = dispatch
         self.validate = validate if validate is not None else getattr(getattr(execute, "__self__", None), "validate", None)
         self.schemas = TOOL_SCHEMAS if schemas is None else schemas
         self.writer = writer
@@ -44,10 +41,7 @@ class Agent:
 
     def record(self, kind, **fields):
         """Label application evidence; never represent it as a native Frida event."""
-        self.writer.write(redact({"schema_version": 2, "kind": kind, "source": "agent", "session_id": self.session_id,
-                           "event_id": str(uuid4()), "timestamp": datetime.now(timezone.utc).isoformat(),
-                           "monotonic_ns": time.monotonic_ns(), "pid": os.getpid(),
-                           "tid": threading.get_native_id(), **fields}))
+        record_event(self.writer, self.session_id, kind, **fields)
 
     def turn(self, text: str) -> str:
         """Run one bounded user turn; any fatal error ends the interactive session."""
@@ -92,7 +86,22 @@ class Agent:
                     call_id = str(uuid4())
                     fields = {"turn_id": turn_id, "tool_call_id": call_id,
                               "tool": function["name"], "arguments": function["arguments"]}
-                    result = execute_observed(self.execute, self.validate, self.record, fields)
+                    if self.dispatch is None:
+                        result = execute_observed(self.execute, self.validate, self.record, fields)
+                    else:
+                        request = {"schema": "AF_TOOL_REQUEST_1", "session_id": self.session_id,
+                                   **fields, "provider_call_id": call.get("id")}
+                        self.record("tool_requested", **fields, provider_call_id=call.get("id"), host_role="mac")
+                        try:
+                            self.dispatch.validate(request)
+                        except ValueError as exc:
+                            result = {"status": "error", "phase": "validation", "rejected": True, "reason": str(exc)}
+                            self.record("tool_validation", **fields, decision="rejected", reason=str(exc))
+                        else:
+                            self.record("tool_dispatch_started", **fields, host_role="mac")
+                            result = self.dispatch(request)
+                            self.record("tool_remote_result", **fields, result=result, host_role="mac")
+                        self.record("tool_completed", **fields, result=result, remote=True)
                     tool_message = {"role": "tool", "tool_name": function["name"],
                                     "content": json.dumps(result, ensure_ascii=False)}
                     if call.get("id"):

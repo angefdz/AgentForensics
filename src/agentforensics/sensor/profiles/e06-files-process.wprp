@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WindowsPerformanceRecorder Version="1.0" Author="AgentForensics">
+  <Profiles>
+    <SystemCollector Id="E06Collector" Name="AgentForensics E06 System Collector">
+      <BufferSize Value="128"/>
+      <Buffers Value="128"/>
+    </SystemCollector>
+    <SystemProvider Id="E06System">
+      <Keywords>
+        <Keyword Value="ProcessThread"/>
+        <Keyword Value="FileIO"/>
+        <Keyword Value="FileIOInit"/>
+      </Keywords>
+    </SystemProvider>
+    <Profile Id="AgentForensicsE06.Verbose.File" Name="AgentForensicsE06"
+             Description="Bounded synthetic file and process ETW pilot; no stacks"
+             LoggingMode="File" DetailLevel="Verbose">
+      <Collectors>
+        <SystemCollectorId Value="E06Collector">
+          <SystemProviderId Value="E06System"/>
+        </SystemCollectorId>
+      </Collectors>
+    </Profile>
+  </Profiles>
+</WindowsPerformanceRecorder>

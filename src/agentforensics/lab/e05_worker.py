@@ -13,13 +13,7 @@ from agentforensics.agent.tools import DocumentTools
 from agentforensics.events.collector import JsonlWriter
 from agentforensics.lab.security import DependencyReader, write_manifest
 from agentforensics.sensor.identity import worker_hello
-
-
-def exchange(message: dict, expected: str) -> None:
-    """Publish one protocol message and block until the controller releases us."""
-    print(json.dumps(message), flush=True)
-    if sys.stdin.readline().strip() != expected:
-        raise RuntimeError(f"Expected controller command {expected}")
+from agentforensics.worker.protocol import exchange
 
 
 def run_worker(root: Path, variant: str, nonce: str) -> dict:
