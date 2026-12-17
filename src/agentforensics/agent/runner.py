@@ -27,11 +27,12 @@ class ChatModel(Protocol):
 class Agent:
     """Keep conversational state while tools remain outside the model adapter."""
 
-    def __init__(self, model: ChatModel, execute, writer, max_calls: int = 12, validate=None, schemas=None, *, dispatch=None):
+    def __init__(self, model: ChatModel, execute, writer, max_calls: int = 12, validate=None, schemas=None, *, dispatch=None, authorize=None):
         """Inject inference, the execution boundary and the existing JSONL writer."""
         self.model = model
         self.execute = execute
         self.dispatch = dispatch
+        self.authorize = authorize
         self.validate = validate if validate is not None else getattr(getattr(execute, "__self__", None), "validate", None)
         self.schemas = TOOL_SCHEMAS if schemas is None else schemas
         self.writer = writer
@@ -98,10 +99,19 @@ class Agent:
                             result = {"status": "error", "phase": "validation", "rejected": True, "reason": str(exc)}
                             self.record("tool_validation", **fields, decision="rejected", reason=str(exc))
                         else:
-                            self.record("tool_dispatch_started", **fields, host_role="mac")
-                            result = self.dispatch(request)
-                            self.record("tool_remote_result", **fields, result=result, host_role="mac")
-                        self.record("tool_completed", **fields, result=result, remote=True)
+                            decision = self.authorize(request) if self.authorize is not None else None
+                            if decision is not None:
+                                self.record("tool_authorization", **fields, **decision, host_role="mac")
+                            if decision is not None and decision['decision'] != 'accepted':
+                                result = {'status': 'error', 'phase': 'authorization', 'rejected': True,
+                                          'reason': decision['reason'], 'policy': decision['policy'],
+                                          'execution_started': False}
+                            else:
+                                self.record("tool_dispatch_started", **fields, host_role="mac")
+                                result = self.dispatch(request)
+                                self.record("tool_remote_result", **fields, result=result, host_role="mac")
+                        self.record("tool_completed", **fields, result=result, remote=True,
+                                    **({'execution_started': False} if result.get('phase') in ('authorization', 'validation') else {}))
                     tool_message = {"role": "tool", "tool_name": function["name"],
                                     "content": json.dumps(result, ensure_ascii=False)}
                     if call.get("id"):

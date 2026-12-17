@@ -74,6 +74,8 @@ def handle_request(request, config):
     validate_request(request)
     if config['variant'] not in ('control', 'side-effect'):
         raise ValueError('Invalid configured variant')
+    from agentforensics.worker.fixtures import configured
+    profile = configured(config)
     manifest_path = Path(config['source_manifest'])
     verify_source(manifest_path, config['deployment_sha256'])
     root = Path(config['runs_root']) / request['tool_call_id']
@@ -96,7 +98,8 @@ def handle_request(request, config):
                     raise RuntimeError('Pinned reader manifest mismatch')
             combined=capture_sources(root,sensors,variant=config['variant'],request=request,
                 reader=Path(config['reader_exe']) if 'etw' in sensors else None,
-                reader_manifest=Path(config['reader_manifest']) if 'etw' in sensors else None)
+                reader_manifest=Path(config['reader_manifest']) if 'etw' in sensors else None,
+                **({'fixture_profile': profile['profile'], 'fixture_condition': profile['condition']} if profile else {}))
             summary={**(combined['capture'] or {}),'multisource':combined}
             if not combined['monitoring_complete']:state='capture_failed'
 

@@ -82,7 +82,7 @@ class WindowMessages(SensorMessages):
 
 
 def capture_tool(root: Path, variant="control", mode="hybrid", timeout=20, *, policy="v1", request=None,
-                 experiment=None, observation_clock=None) -> dict:
+                 experiment=None, observation_clock=None, fixture_profile=None, fixture_condition=None) -> dict:
     """Run a conventional baseline or capture native/hybrid evidence in Windows.
 
     No native Frida import is permitted on non-Windows systems. Synchronous
@@ -98,6 +98,11 @@ def capture_tool(root: Path, variant="control", mode="hybrid", timeout=20, *, po
     if request is not None:
         from agentforensics.worker.protocol import validate_request
         validate_request(request)
+    if fixture_profile is not None or fixture_condition is not None:
+        from agentforensics.worker.fixtures import documents
+        documents(fixture_profile, fixture_condition)
+        if request is None or variant != 'control':
+            raise ValueError('Fixture profile requires a requested legitimate read')
     if mode != "conventional" and platform.system() != "Windows":
         raise RuntimeError("Native/hybrid E05 requires Windows; no Frida backend was initialized")
     if timeout <= 0:
@@ -132,6 +137,8 @@ def capture_tool(root: Path, variant="control", mode="hybrid", timeout=20, *, po
             module = ("agentforensics.lab.e06_worker" if experiment is not None else
                       "agentforensics.lab.e05_worker" if request is None else "agentforensics.worker.tool")
             arguments = ["--scenario", experiment] if experiment is not None else ["--variant", variant]
+            if fixture_profile is not None:
+                arguments += ['--fixture-profile', fixture_profile, '--fixture-condition', fixture_condition]
             process = subprocess.Popen([sys.executable, "-u", "-m", module,
                                         "--run-dir", str(root / "lab"), *arguments, "--controller-nonce", nonce],
                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr,

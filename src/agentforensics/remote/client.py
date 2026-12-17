@@ -119,6 +119,8 @@ class RemoteExecutor:
         if config['variant'] not in ('control', 'side-effect') or not re.fullmatch(r'[a-f0-9]{64}', config['deployment_sha256']):
             raise ValueError('Pinned deployment and dependency variant required')
         evidence.selected(config)
+        from agentforensics.worker.fixtures import configured
+        configured(config)
         self.config, self.root = config, Path(root)
         self.root.mkdir(parents=True, exist_ok=False)
         self.transport = SSHTransport(config) if transport is None else transport
@@ -167,6 +169,8 @@ class RemoteExecutor:
             if manifest.get('request') != request or manifest.get('contract_id') != CONTRACT:
                 raise RemoteFailure('correspondence', 'Laboratory manifest belongs to another request')
             check_context({**request, **manifest}, request, expected_lab)
+            from agentforensics.worker.fixtures import verify
+            verify(lab, manifest, self.config)
             for record in rows:
                 if record['kind'] in ('tool_execution_started', 'tool_execution_finished'):
                     check_context(record, request, PureWindowsPath(self.config['windows_runs_root']) / request['tool_call_id'] / 'capture' / 'lab')

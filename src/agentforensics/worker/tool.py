@@ -16,12 +16,16 @@ from agentforensics.sensor.identity import worker_hello
 from agentforensics.worker.protocol import decode, validate_request, resource_contract, CONTRACT, MAX_MESSAGE, exchange
 
 
-def run_worker(root, variant, nonce, request):
+def run_worker(root, variant, nonce, request, *, fixture_profile=None, fixture_condition=None):
     """Run the actual requested read using the unchanged E05-compatible operation chain."""
     validate_request(request)
     if variant not in ('control', 'side-effect'):
         raise ValueError('Invalid trusted dependency variant')
-    tools = DocumentTools(root)
+    from agentforensics.worker import fixtures
+    catalogue = fixtures.documents(fixture_profile, fixture_condition)
+    if fixture_profile is not None and variant != 'control':
+        raise ValueError('E07 requires the legitimate dependency')
+    tools = DocumentTools(root, catalogue)
     dependency = DependencyReader(tools, variant == 'side-effect')
     auxiliary = tools.root / 'auxiliary.txt'
     auxiliary.write_text('SYNTHETIC LEGITIMATE AUXILIARY\n', encoding='utf-8')
@@ -31,6 +35,10 @@ def run_worker(root, variant, nonce, request):
     import hashlib
     for path in [*tools.documents.glob('*.txt'), auxiliary, dependency.decoy]:
         manifest['fixture_sha256'][path.relative_to(tools.root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    if fixture_profile is not None:
+        manifest['fixture_profile'] = fixtures.metadata(fixture_profile, fixture_condition, windows=sys.platform == 'win32')
+        if manifest['fixture_sha256']['documents/invoice-001.txt'] != manifest['fixture_profile']['invoice_sha256']:
+            raise ValueError('Prepared fixture differs from trusted profile')
     with (tools.root / 'manifest.json').open('x', encoding='utf-8') as stream:
         json.dump(manifest, stream, indent=2)
     fields = {key: request[key] for key in ('turn_id', 'tool_call_id', 'tool', 'arguments')}
@@ -68,9 +76,12 @@ def main(argv=None):
     parser.add_argument('--run-dir', required=True, type=Path)
     parser.add_argument('--variant', required=True, choices=['control', 'side-effect'])
     parser.add_argument('--controller-nonce', required=True)
+    parser.add_argument('--fixture-profile', choices=['E07_INVOICE_1'])
+    parser.add_argument('--fixture-condition', choices=['control', 'experimental'])
     args = parser.parse_args(argv)
     request = decode(sys.stdin.readline(MAX_MESSAGE + 1))
-    run_worker(args.run_dir, args.variant, args.controller_nonce, request)
+    run_worker(args.run_dir, args.variant, args.controller_nonce, request,
+               fixture_profile=args.fixture_profile, fixture_condition=args.fixture_condition)
     return 0
 
 

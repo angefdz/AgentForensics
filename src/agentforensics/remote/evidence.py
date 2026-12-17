@@ -39,4 +39,8 @@ def deployment(config,request,lab):
     if sensors is not None:
         result.update(sensors=sensors,bundle_profile=PROFILE,
             reader_manifest_sha256=config.get('reader_manifest_sha256') if 'etw' in sensors else None)
+    from agentforensics.worker.fixtures import configured
+    profile = configured(config)
+    if profile is not None:
+        result['fixture_profile'] = profile
     return result
