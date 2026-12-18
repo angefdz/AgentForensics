@@ -88,3 +88,28 @@ coverage.xml
 *~
 *.swp
 tempCodeRunnerFile.py
+
+# Generated dashboard assets and browser-only state
+web/public/data/
+web/dist-lab/
+*.tsbuildinfo
+
+# Local viewer access tokens
+*.token
+
+# Private design-tool state and local session databases
+.impeccable/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.har
+*.pcap
+*.pcapng
+cookies*.txt
+.session/
+
+# Reviewed templates contain placeholders only
+!.env.example
+!**/.env.example

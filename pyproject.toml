@@ -12,6 +12,10 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["frida>=17,<18"]
 
+[project.optional-dependencies]
+viewer = ["fastapi==0.168.2", "uvicorn==0.58.0"]
+viewer-test = ["httpx==0.29.0"]
+
 [project.scripts]
 agentforensics = "agentforensics.cli:main"
 

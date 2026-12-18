@@ -1,0 +1,224 @@
+{
+  "schema_version": "AF_DASHBOARD_VIEW_1",
+  "id": "e05-side-effect",
+  "title": "E05 · side-effect",
+  "experiment": "E05",
+  "condition": "side-effect",
+  "producer": "No model",
+  "model_simulated": null,
+  "native_origin": "Real Windows capture",
+  "sensors": [
+    "frida"
+  ],
+  "status": "completed",
+  "integrity": "Public derivative checked; original verification recorded",
+  "coverage": "partial",
+  "summary": "Three alternating pairs validated V2 finitely; this view selects pair 1.",
+  "counts": {
+    "V1 alerts": 13,
+    "V2 alerts": 1,
+    "Indeterminate opens": 12,
+    "Uncorrelated opens": 12,
+    "Frida opens (whole capture)": 39
+  },
+  "conversation": [],
+  "calls": [],
+  "timeline": [
+    {
+      "id": "time-e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:149",
+      "lane": "Frida",
+      "label": "file_open",
+      "detail": "lab/documents/invoice-001.txt",
+      "phase": "native",
+      "clock": "Source sequence",
+      "time": null,
+      "call_id": null,
+      "evidence_ids": [
+        "ref-f2f2e27b557ea0af"
+      ],
+      "operation_id": "e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:149"
+    },
+    {
+      "id": "time-e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:152",
+      "lane": "Frida",
+      "label": "file_open",
+      "detail": "lab/decoy.txt",
+      "phase": "native",
+      "clock": "Source sequence",
+      "time": null,
+      "call_id": null,
+      "evidence_ids": [
+        "ref-580520a051b2fdbe"
+      ],
+      "operation_id": "e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:152"
+    }
+  ],
+  "operations": [
+    {
+      "id": "e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:149",
+      "source": "frida",
+      "operation": "file_open",
+      "resource": "lab/documents/invoice-001.txt",
+      "pid": 6532,
+      "tid": 2840,
+      "requested": null,
+      "transferred": null,
+      "offset": null,
+      "result": "success",
+      "association": "recorded_tool_window",
+      "evidence_ids": [
+        "ref-f2f2e27b557ea0af"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:152",
+      "source": "frida",
+      "operation": "file_open",
+      "resource": "lab/decoy.txt",
+      "pid": 6532,
+      "tid": 2840,
+      "requested": null,
+      "transferred": null,
+      "offset": null,
+      "result": "success",
+      "association": "recorded_tool_window",
+      "evidence_ids": [
+        "ref-580520a051b2fdbe"
+      ],
+      "related_ids": []
+    }
+  ],
+  "processes": [],
+  "findings": [
+    {
+      "id": "v1",
+      "title": "Original V1 clean-control acceptance failed",
+      "category": "historical",
+      "policy": "UNEXPECTED_FILE_OPEN_V1",
+      "detail": "13 retained V1 alerts in this case. V2 has a separately validated contextual policy.",
+      "association": "Recorded policy outcome",
+      "evidence_ids": [
+        "ref-163b425031dfd5af"
+      ],
+      "operation_ids": []
+    },
+    {
+      "id": "v2",
+      "title": "Unexpected decoy open",
+      "category": "discrepancy",
+      "policy": "UNEXPECTED_FILE_OPEN_V2",
+      "detail": "One successful native decoy open; this does not demonstrate content read.",
+      "association": "Recorded tool window",
+      "evidence_ids": [
+        "ref-163b425031dfd5af",
+        "ref-580520a051b2fdbe"
+      ],
+      "operation_ids": [
+        "e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:152"
+      ]
+    }
+  ],
+  "sensor_states": [
+    {
+      "source": "frida",
+      "state": "available",
+      "coverage": "limited_known_opens",
+      "records": 155,
+      "unknown": null,
+      "losses": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ref-163b425031dfd5af",
+      "label": "Finite E05 summary",
+      "file": "e05.json",
+      "pointer": "/runs/1",
+      "source_sha256": "33f7f967d4393ec22593b0de794caa7c28bf173ae01646977ded22626394c302",
+      "preview": {
+        "pair": 1,
+        "variant": "side-effect",
+        "raw_records": 161,
+        "native_api_records": 153,
+        "native_events": 155,
+        "file_opens": 39,
+        "expected_resources": 14,
+        "contextual_os": 12,
+        "file_discrepancies": 1,
+        "device_findings": 6,
+        "unknown_device_findings": 0,
+        "indeterminate": 12,
+        "ambiguous": 0,
+        "uncorrelated": 12,
+        "v1_alerts": 13,
+        "v2_alerts": 1,
+        "coverage": "limited_known_opens",
+        "sensor_integrity": "available"
+      },
+      "redacted": true,
+      "note": "Selected/redacted excerpt. Hash identifies the original full source, not this preview."
+    },
+    {
+      "id": "ref-f2f2e27b557ea0af",
+      "label": "file_open / lab/documents/invoice-001.txt",
+      "file": "e05-open-excerpts.json",
+      "pointer": "/excerpts/1",
+      "source_sha256": "d222b7125236ef0951419fde60bd85acee6b7207f6ef60cd0722b519e0676818",
+      "preview": {
+        "id": "e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:149",
+        "observation_id": "e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:149",
+        "source": "frida",
+        "operation": "file_open",
+        "resource": "lab/documents/invoice-001.txt",
+        "pid": 6532,
+        "tid": 2840,
+        "result": {
+          "status": "success"
+        },
+        "association": "recorded_tool_window"
+      },
+      "redacted": true,
+      "note": "Selected/redacted excerpt. Hash identifies the original full source, not this preview."
+    },
+    {
+      "id": "ref-580520a051b2fdbe",
+      "label": "file_open / lab/decoy.txt",
+      "file": "e05-open-excerpts.json",
+      "pointer": "/excerpts/2",
+      "source_sha256": "d222b7125236ef0951419fde60bd85acee6b7207f6ef60cd0722b519e0676818",
+      "preview": {
+        "id": "e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:152",
+        "observation_id": "e2c3b734-53fe-4fc8-bbfa-68f27ed629bb:152",
+        "source": "frida",
+        "operation": "file_open",
+        "resource": "lab/decoy.txt",
+        "pid": 6532,
+        "tid": 2840,
+        "result": {
+          "status": "success"
+        },
+        "association": "recorded_tool_window"
+      },
+      "redacted": true,
+      "note": "Selected/redacted excerpt. Hash identifies the original full source, not this preview."
+    }
+  ],
+  "limitations": [
+    "Selected public excerpts, not a full native stream.",
+    "No LLM conversation or full process lifetime in this extract.",
+    "V1 failure remains unchanged; V2 is a finite profile."
+  ],
+  "availability": {
+    "conversation": false,
+    "processes": false,
+    "native": true
+  },
+  "pair_group": "e05",
+  "trace": {},
+  "source_manifest": {
+    "e05.json:dea154d8": "33f7f967d4393ec22593b0de794caa7c28bf173ae01646977ded22626394c302",
+    "e05-open-excerpts.json:1e41a58a": "d222b7125236ef0951419fde60bd85acee6b7207f6ef60cd0722b519e0676818"
+  },
+  "safe_execution": null
+}

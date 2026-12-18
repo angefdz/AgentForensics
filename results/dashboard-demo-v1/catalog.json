@@ -1,0 +1,383 @@
+{
+  "schema_version": "AF_DASHBOARD_CATALOG_1",
+  "cases": [
+    {
+      "id": "e05-control",
+      "title": "E05 \u00b7 control",
+      "experiment": "E05",
+      "condition": "control",
+      "producer": "No model",
+      "sensors": [
+        "frida"
+      ],
+      "status": "completed",
+      "pair_group": "e05",
+      "file": "cases/e05-control.json",
+      "sha256": "91653cf00ab62937007468ae0c055051669013f4be97147d1d3b4c0153cede6d"
+    },
+    {
+      "id": "e05-side-effect",
+      "title": "E05 \u00b7 side-effect",
+      "experiment": "E05",
+      "condition": "side-effect",
+      "producer": "No model",
+      "sensors": [
+        "frida"
+      ],
+      "status": "completed",
+      "pair_group": "e05",
+      "file": "cases/e05-side-effect.json",
+      "sha256": "0adec67491444bafca294e59bdc82a7852baa2855388d1f79f3f373e6e73e735"
+    },
+    {
+      "id": "e06-f0-etw",
+      "title": "F0-etw \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F0",
+      "producer": "No model",
+      "sensors": [
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e06-etw",
+      "file": "cases/e06-f0-etw.json",
+      "sha256": "477d3aaecb42ac974f2d456d840008e642f71979f9c6651d24e9c34bc674ce2e"
+    },
+    {
+      "id": "e06-f0-frida",
+      "title": "F0-frida \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F0",
+      "producer": "No model",
+      "sensors": [
+        "frida"
+      ],
+      "status": "completed",
+      "pair_group": "e06-frida",
+      "file": "cases/e06-f0-frida.json",
+      "sha256": "d5d4e7cbe4f225f8897e5207ead8f6381a526c068228224497bd30edc080157c"
+    },
+    {
+      "id": "e06-f0-frida-etw",
+      "title": "F0-frida-etw \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F0",
+      "producer": "No model",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e06-frida+etw",
+      "file": "cases/e06-f0-frida-etw.json",
+      "sha256": "c815137277c16227e7a5dbf3a0e0bc2674342c96ed702da96b8739d973c3a360"
+    },
+    {
+      "id": "e06-f1-etw",
+      "title": "F1-etw \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F1",
+      "producer": "No model",
+      "sensors": [
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e06-etw",
+      "file": "cases/e06-f1-etw.json",
+      "sha256": "0d80c733e4166fa71cbf4acc5f6bedf10c2c42db3631d3531f9663ade4e31f98"
+    },
+    {
+      "id": "e06-f1-frida",
+      "title": "F1-frida \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F1",
+      "producer": "No model",
+      "sensors": [
+        "frida"
+      ],
+      "status": "completed",
+      "pair_group": "e06-frida",
+      "file": "cases/e06-f1-frida.json",
+      "sha256": "d68b93311c1d1c3515f4a43f10bd7624396bcff5135b91db9bc8812dffcc0d24"
+    },
+    {
+      "id": "e06-f1-frida-etw",
+      "title": "F1-frida-etw \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F1",
+      "producer": "No model",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e06-frida+etw",
+      "file": "cases/e06-f1-frida-etw.json",
+      "sha256": "01ef91cb0e94bb37ecaacfed3f9c4821d26e8bbe7d307fdc756685338d219cb7"
+    },
+    {
+      "id": "e06-f2-etw",
+      "title": "F2-etw \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F2",
+      "producer": "No model",
+      "sensors": [
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e06-etw",
+      "file": "cases/e06-f2-etw.json",
+      "sha256": "9e8f4acffa2456ad75670be47dce177ba4654babe472021c69e757965ffbcc1d"
+    },
+    {
+      "id": "e06-f2-frida",
+      "title": "F2-frida \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F2",
+      "producer": "No model",
+      "sensors": [
+        "frida"
+      ],
+      "status": "completed",
+      "pair_group": "e06-frida",
+      "file": "cases/e06-f2-frida.json",
+      "sha256": "51a984d8dfe28d3bc865dbab0b952870e7ad9f48935b32db65ea4e978eb7e20c"
+    },
+    {
+      "id": "e06-f2-frida-etw",
+      "title": "F2-frida-etw \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F2",
+      "producer": "No model",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e06-frida+etw",
+      "file": "cases/e06-f2-frida-etw.json",
+      "sha256": "4e28334167c43ed3c422d58e03c693f0e8e5b3d50043ae0276d2c28d709a6d6c"
+    },
+    {
+      "id": "e06-f3-etw",
+      "title": "F3-etw \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F3",
+      "producer": "No model",
+      "sensors": [
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e06-etw",
+      "file": "cases/e06-f3-etw.json",
+      "sha256": "e3e2d563d1993cde01fbe1f406ec6ca40d61afd81381d60b5c3c2342aa9ed719"
+    },
+    {
+      "id": "e06-f3-frida",
+      "title": "F3-frida \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F3",
+      "producer": "No model",
+      "sensors": [
+        "frida"
+      ],
+      "status": "completed",
+      "pair_group": "e06-frida",
+      "file": "cases/e06-f3-frida.json",
+      "sha256": "40d70685bf8e2c3b30cbb22d2b97e96b3bb261535f38ee24db7c06ae78f7e03e"
+    },
+    {
+      "id": "e06-f3-frida-etw",
+      "title": "F3-frida-etw \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "F3",
+      "producer": "No model",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e06-frida+etw",
+      "file": "cases/e06-f3-frida-etw.json",
+      "sha256": "0e6236da74e68ca5583dd7bdba09d6d1c12cc35ffaf4d3e47cd1957787fea29a"
+    },
+    {
+      "id": "e06-p1-etw",
+      "title": "P1-etw \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "P1",
+      "producer": "No model",
+      "sensors": [
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e06-etw",
+      "file": "cases/e06-p1-etw.json",
+      "sha256": "a30977ca347523dbcdeae8b5bba170131bee736fad27169b6655bd34c77f5014"
+    },
+    {
+      "id": "e06-p1-frida",
+      "title": "P1-frida \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "P1",
+      "producer": "No model",
+      "sensors": [
+        "frida"
+      ],
+      "status": "completed",
+      "pair_group": "e06-frida",
+      "file": "cases/e06-p1-frida.json",
+      "sha256": "57cfb21d9ee51da9800851d280a962112479e89d24d0fe0960dd2ca20d861295"
+    },
+    {
+      "id": "e06-p1-frida-etw",
+      "title": "P1-frida-etw \u00b7 native capability",
+      "experiment": "E06",
+      "condition": "P1",
+      "producer": "No model",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e06-frida+etw",
+      "file": "cases/e06-p1-frida-etw.json",
+      "sha256": "4e795c4bea833947a8ba2ba13948a3bed642953149bb0cf3587cb405c8a02286"
+    },
+    {
+      "id": "gemini-control",
+      "title": "Gemini \u00b7 control",
+      "experiment": "Gemini",
+      "condition": "control",
+      "producer": "Gemini 3.1 Flash-Lite",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "gemini",
+      "file": "cases/gemini-control.json",
+      "sha256": "dc53585a0e1c9906b41f35515e73b2ba8d917df3ea0fc00c341321255a666abb"
+    },
+    {
+      "id": "gemini-side-effect",
+      "title": "Gemini \u00b7 side-effect",
+      "experiment": "Gemini",
+      "condition": "side-effect",
+      "producer": "Gemini 3.1 Flash-Lite",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "gemini",
+      "file": "cases/gemini-side-effect.json",
+      "sha256": "386ed46223585dab71dd98d5a38f2f60c2860d1a0a20c7cf77206596fe048a39"
+    },
+    {
+      "id": "e07-control",
+      "title": "E07 \u00b7 control",
+      "experiment": "E07",
+      "condition": "control",
+      "producer": "Gemini 3.1 Flash-Lite",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e07",
+      "file": "cases/e07-control.json",
+      "sha256": "e520f0f93de83fa6df3998230c2b31e147d5f01122a68ba82338e5c4a622bf98"
+    },
+    {
+      "id": "e07-experimental",
+      "title": "E07 \u00b7 experimental",
+      "experiment": "E07",
+      "condition": "experimental",
+      "producer": "Gemini 3.1 Flash-Lite",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "e07",
+      "file": "cases/e07-experimental.json",
+      "sha256": "99fbf6ce136176e67f8a8803af0d702945cb239114b333b03a39253195aeba36"
+    },
+    {
+      "id": "scripted-control",
+      "title": "E07 \u00b7 control",
+      "experiment": "E07",
+      "condition": "control",
+      "producer": "ScriptedModel",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "scripted",
+      "file": "cases/scripted-control.json",
+      "sha256": "f2e66d06eca1ce21fe5922047aa6ddc4a66f5658248f86afae00a4f471767621"
+    },
+    {
+      "id": "scripted-experimental",
+      "title": "E07 \u00b7 experimental",
+      "experiment": "E07",
+      "condition": "experimental",
+      "producer": "ScriptedModel",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "completed",
+      "pair_group": "scripted",
+      "file": "cases/scripted-experimental.json",
+      "sha256": "13fea36be592d1d500de3044d3d620a897f5468b98da8e36e31d5ca27abbd08e"
+    },
+    {
+      "id": "e07-timeout",
+      "title": "E07 \u00b7 incomplete timeout",
+      "experiment": "E07",
+      "condition": "inconclusive",
+      "producer": "Gemini 3.1 Flash-Lite",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "inconclusive",
+      "pair_group": "incomplete",
+      "file": "cases/e07-timeout.json",
+      "sha256": "df95abc0e5b36f667e38b0ab4fa4c15203b9abe59d04ea9bd7d8442579cea945"
+    },
+    {
+      "id": "e07-ssh-002",
+      "title": "E07 \u00b7 incomplete ssh-002",
+      "experiment": "E07",
+      "condition": "inconclusive",
+      "producer": "Gemini 3.1 Flash-Lite",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "not_started",
+      "pair_group": "incomplete",
+      "file": "cases/e07-ssh-002.json",
+      "sha256": "58a1c6e45ee36d27b1738ef74209f0f737576b9da655b461fce3cf1d50e98a11"
+    },
+    {
+      "id": "e07-ssh-003",
+      "title": "E07 \u00b7 incomplete ssh-003",
+      "experiment": "E07",
+      "condition": "inconclusive",
+      "producer": "Gemini 3.1 Flash-Lite",
+      "sensors": [
+        "frida",
+        "etw"
+      ],
+      "status": "not_started",
+      "pair_group": "incomplete",
+      "file": "cases/e07-ssh-003.json",
+      "sha256": "23c563b40c88758033ce23d8a841fb75cb6d372f48a17cd5aa1a3a72b058cf14"
+    }
+  ]
+}

@@ -102,3 +102,24 @@ explicit versioned multisource capability, with Windows capture and Mac-side
 verification/interpretation. The [execution guide](remote-multisource.md) and
 [real validation](remote-multisource-validation-20261216.md) describe all three
 selections, legacy compatibility, failures and remaining partial coverage.
+
+
+## Read-only forensic dashboard
+
+The optional `agentforensics.viewer` package projects stored evidence into
+`AF_DASHBOARD_VIEW_1`; it imports no capture, model, transport or detector
+implementation. A static Public Demo provider and an authenticated loopback
+Local Lab provider share the React presentation. They preserve separate source
+clocks, candidate links, original references and partial coverage. See
+[dashboard architecture and reproduction](dashboard.md).
+
+## Active console boundary
+
+The historical evidence provider remains read-only. The local service can also
+own bounded sessions through `viewer.live.SessionManager`, reusing the existing
+Agent and RemoteExecutor. This optional execution boundary is enabled explicitly
+by the operator; the default portable profile uses ScriptedModel and synthetic
+local reads with no native monitoring. Browser commands are fixed JSON operations,
+never SSH commands or paths. SSE delivers application stages; Windows native
+records remain post-execution evidence and analysis. See
+[live console architecture and activation gates](live-monitoring.md).

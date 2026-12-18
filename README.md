@@ -52,7 +52,7 @@ for the preserved failed baseline. Raw local evidence is excluded from Git.
 
 Development takes place on macOS. Native instrumentation runs locally inside a
 Windows VM; it is deliberately not initialized on macOS. No remote Frida server
-or LLM/API credentials are needed for E05. No dashboard is implemented.
+or LLM/API credentials are needed for E05. A read-only forensic dashboard is available; see [dashboard setup](docs/dashboard.md).
 
 ## Setup
 
@@ -187,7 +187,7 @@ requested the synthetic invoice, received the verified Windows result and
 summarized it correctly. The side-effect variant produced one decoy-open
 discrepancy supported by two sensor observations, not two independent actions.
 The control had no observed discrepancy; both runs retain partial coverage and
-unknown safety. No dashboard, network sensor or registry sensor is implemented.
+unknown safety. The dashboard reads stored evidence only. No network sensor or registry sensor is implemented.
 
 - [Current release status and requirements](docs/release-status.md).
 - [Real Gemini demonstration](docs/gemini-remote-demo-20261216.md).
@@ -206,3 +206,50 @@ prepared trusted configuration. No infrastructure is provisioned automatically.
 
 AgentForensics source is available under the [MIT license](LICENSE). Third-party
 dependencies retain their own licenses; see THIRD_PARTY_NOTICES.md.
+
+
+## Offline forensic dashboard
+
+The React/TypeScript workbench links user instructions, tool proposals, authorization,
+native observations, process ancestry, findings and source evidence. It includes 26
+reviewed real-evidence cases, preserving simulated-model labels, historical V1
+failures, incomplete E07 attempts and partial coverage.
+
+```sh
+npm --prefix web ci
+npm --prefix web run build
+npm --prefix web run preview -- --port 4173
+```
+
+Public Demo is a complete static build with packaged anonymized JSON and no Python
+API. Local Lab uses the same components with an optional authenticated loopback
+API over explicitly registered private evidence. See [installation, architecture,
+privacy and reproduction](docs/dashboard.md) and [validation](docs/dashboard-validation-20261217.md).
+
+
+## Interactive monitoring console
+
+The interface now opens with **Live Monitoring** in Local Lab and a clearly
+labelled **Recorded Session** in Public Demo. Conversation, execution activity
+and findings appear side by side. Session History and Experiments retain the
+complete historical investigation tools.
+
+The local console defaults to **Portable simulation** using the existing Agent
+and ScriptedModel. Real Gemini/Windows execution is separately gated and is not
+validated in this console iteration. Application events stream through SSE;
+Frida/ETW evidence is recovered after execution and ETW is decoded offline.
+
+See [console setup, timing, security and operator gates](docs/live-monitoring.md)
+and [portable/browser validation](docs/live-monitoring-validation-20261217.md).
+No Gemini key belongs in the browser or the Windows worker.
+
+The revised console supports independent **Gemini / Scripted Model** and
+**Local simulation / Real Windows** selection, with a warm editorial identity.
+See [startup, token handling and validation limits](docs/console-redesign-20261218.md).
+A configured provider key is not proof of provider availability; local simulation
+produces no native Frida/ETW evidence.
+
+For a public clone without private artifacts or infrastructure, follow
+[Public Demo and local simulation setup](docs/publication-local-setup.md).
+The example local catalog is empty by design. Gemini and remote Windows execution
+require explicit local enablement and are not capabilities of the static demo.

@@ -1,0 +1,21 @@
+import {describe,it,expect,vi} from 'vitest';
+import {render,screen} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {resolve} from 'node:path';
+import {readFileSync} from 'node:fs';
+import {securityMetrics,SecurityOverview,uniqueEvents} from './security-overview';
+import type {LiveEvent} from './live-data';
+import type {Case} from './data';
+const row=(decision:string,id='call',sequence=1):LiveEvent=>({schema_version:'AF_LIVE_EVENT_1',sequence,session_id:'session',recorded_at:'synthetic-test',kind:'tool_authorization',timing:'live_application',simulation:true,data:{decision,tool_call_id:id,turn_id:'turn'}});
+const recorded=JSON.parse(readFileSync(resolve('../results/dashboard-demo-v1/cases/gemini-side-effect.json'),'utf8')) as Case;
+describe('security overview evidence projection',()=>{
+ it('starts empty without claiming analysis completed',()=>{expect(securityMetrics([],[])).toEqual({events:0,authorized:0,blocked:0,findings:0});expect(securityMetrics([],[],true).events).toBeNull()});
+ it('counts unique authorization decisions, not native records or validation failures',()=>{const a=row('accepted');const b=row('rejected','other',2);const validation={...row('rejected','invalid',3),kind:'tool_validation'};expect(securityMetrics([a,a,{...a,sequence:4},b,validation],[])).toEqual({events:4,authorized:1,blocked:1,findings:0});expect(uniqueEvents([a,a])).toHaveLength(1)});
+ it('deduplicates original event identities across delivery sequences',()=>{expect(uniqueEvents([{...row('accepted'),data:{event_id:'original'}},{...row('accepted','x',2),data:{event_id:'original'}}])).toHaveLength(1)});
+ it('counts derived discrepancies once across sensors and retains historical V1 separately',()=>{expect(securityMetrics([],[recorded,recorded],true).findings).toBe(1);expect(recorded.findings.some(f=>f.category==='historical')).toBe(true)});
+ it('shows recorded application counts without adding native timeline lanes',()=>{const metrics=securityMetrics([],[recorded],true);expect(metrics.events).toBe(recorded.timeline.filter(e=>e.lane==='Application').length);expect(metrics.findings).toBe(1)});
+ it('does not turn absent historical authorization into verified zeros',()=>{const metrics=securityMetrics([],[recorded],true);expect(metrics.authorized).toBeNull();expect(metrics.blocked).toBeNull()});
+ it('keeps partially missing authorization unknown while retaining known call evidence',()=>{const partial={...recorded,calls:[...recorded.calls,{...recorded.calls[0],id:'known',authorization:'accepted'}]};expect(securityMetrics([],[partial],true).authorized).toBeNull();const known={...recorded,calls:[{...recorded.calls[0],authorization:'accepted'}]};expect(securityMetrics([],[known],true).authorized).toBe(1);expect(securityMetrics([],[known],true).blocked).toBe(0)});
+ it('labels unavailable values and pending analysis explicitly',()=>{render(<SecurityOverview metrics={{events:null,authorized:null,blocked:null,findings:0}} filter={null} onFilter={()=>{}} status="Evidence / analysis pending" recorded/>);expect(screen.getByRole('button',{name:'Not available Authorized'})).toBeTruthy();expect(screen.getByRole('button',{name:'Pending Findings'})).toBeTruthy();expect(screen.queryByRole('button',{name:'Clear security filter'})).toBeNull()});
+ it('updates numbers and pending status, supports selecting and clearing filters',async()=>{const onFilter=vi.fn();const {rerender}=render(<SecurityOverview metrics={securityMetrics([],[])} filter={null} onFilter={onFilter} status="Evidence / analysis pending" recorded={false}/>);expect(screen.getByRole('status').textContent).toContain('pending');await userEvent.click(screen.getByRole('button',{name:'0 Blocked'}));expect(onFilter).toHaveBeenLastCalledWith('blocked');rerender(<SecurityOverview metrics={securityMetrics([row('rejected')],[])} filter="blocked" onFilter={onFilter} status="Analysis incomplete" recorded={false}/>);expect(screen.getByRole('button',{name:'1 Blocked'}).getAttribute('aria-pressed')).toBe('true');await userEvent.click(screen.getByRole('button',{name:'Clear security filter'}));expect(onFilter).toHaveBeenLastCalledWith(null)});
+});

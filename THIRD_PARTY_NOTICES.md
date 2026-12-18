@@ -35,3 +35,20 @@ Access to the hosted service and free/paid quotas is governed separately by
 provider terms. No API credentials, account configuration or billing settings
 are part of this source distribution. Ollama is optional and user-managed; no
 Ollama binary, model or model weights are distributed.
+
+## Optional local viewer and static dashboard
+
+Local installed metadata reviewed for this audit: FastAPI 0.168.2 (MIT),
+Starlette 1.10.0 (BSD-3-Clause), Uvicorn 0.58.0 (BSD-3-Clause), HTTPX 0.29.0
+(BSD-3-Clause, test-only extra), and Pydantic 2.14.4 (MIT). Python distributions
+are installed by the operator, not vendored in this source publication.
+
+React 19.3.1 and react-dom 19.3.1 are MIT. Their license notices accompany the
+static application in web/public/THIRD_PARTY_NOTICES.txt. Frontend development
+packages and exact resolutions are recorded in web/package-lock.json; node_modules
+and downloaded binaries are excluded. This audit is not a live vulnerability
+or upstream license-change feed.
+
+The robot/logo was supplied by the project owner. Its source file is not a
+third-party dependency; user-supplied provenance alone does not independently
+establish copyright ownership or upstream generation-service rights.

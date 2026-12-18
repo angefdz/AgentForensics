@@ -1,0 +1,415 @@
+{
+  "schema_version": "AF_DASHBOARD_VIEW_1",
+  "id": "e06-f0-frida-etw",
+  "title": "F0-frida-etw · native capability",
+  "experiment": "E06",
+  "condition": "F0",
+  "producer": "No model",
+  "model_simulated": null,
+  "native_origin": "Real Windows capture",
+  "sensors": [
+    "frida",
+    "etw"
+  ],
+  "status": "completed",
+  "integrity": "Public derivative source checked; private original verification recorded",
+  "coverage": "partial",
+  "summary": "Recorded native capability experiment: F0",
+  "counts": {
+    "Tool proposals": null,
+    "Verified executions": 1,
+    "Authorization denials": null,
+    "Opaque window records": 1,
+    "Unassociated ETW records": 18116,
+    "Partially reconstructed operations": 0,
+    "Unique source-link candidates": 1,
+    "Ambiguous source-link candidates": 0,
+    "Unmatched source-link observations": 0
+  },
+  "conversation": [],
+  "calls": [],
+  "timeline": [
+    {
+      "id": "time-etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13176",
+      "lane": "ETW",
+      "label": "FileIO/Create",
+      "detail": "lab/documents/invoice.txt",
+      "phase": "native",
+      "clock": "Windows QPC (own clock)",
+      "time": null,
+      "call_id": null,
+      "evidence_ids": [
+        "ref-08792a09f4125a4a"
+      ],
+      "operation_id": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13176"
+    },
+    {
+      "id": "time-etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13214",
+      "lane": "ETW",
+      "label": "FileIO/Read",
+      "detail": "lab/documents/invoice.txt",
+      "phase": "native",
+      "clock": "Windows QPC (own clock)",
+      "time": null,
+      "call_id": null,
+      "evidence_ids": [
+        "ref-3460452c10e13799"
+      ],
+      "operation_id": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13214"
+    },
+    {
+      "id": "time-etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13216",
+      "lane": "ETW",
+      "label": "FileIO/Read",
+      "detail": "lab/documents/invoice.txt",
+      "phase": "native",
+      "clock": "Windows QPC (own clock)",
+      "time": null,
+      "call_id": null,
+      "evidence_ids": [
+        "ref-f4e378c8798a7fcd"
+      ],
+      "operation_id": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13216"
+    },
+    {
+      "id": "time-frida:3e013293-ce42-409d-a60a-1ccba5e1c2d2:2",
+      "lane": "Frida",
+      "label": "file_open",
+      "detail": "lab/documents/invoice.txt",
+      "phase": "native",
+      "clock": "Source sequence",
+      "time": "2026-12-16T18:07:12.125Z",
+      "call_id": null,
+      "evidence_ids": [
+        "ref-6e87d71f7a3bd8c9"
+      ],
+      "operation_id": "frida:3e013293-ce42-409d-a60a-1ccba5e1c2d2:2"
+    }
+  ],
+  "operations": [
+    {
+      "id": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13176",
+      "source": "etw",
+      "operation": "FileIO/Create",
+      "resource": "lab/documents/invoice.txt",
+      "pid": 9448,
+      "tid": 8008,
+      "requested": null,
+      "transferred": null,
+      "offset": null,
+      "result": "0x0",
+      "association": "direct_worker_thread",
+      "evidence_ids": [
+        "ref-08792a09f4125a4a"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13214",
+      "source": "etw",
+      "operation": "FileIO/Read",
+      "resource": "lab/documents/invoice.txt",
+      "pid": 9448,
+      "tid": 8008,
+      "requested": "38",
+      "transferred": "37",
+      "offset": "0",
+      "result": "0x0",
+      "association": "direct_worker_thread",
+      "evidence_ids": [
+        "ref-3460452c10e13799"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13216",
+      "source": "etw",
+      "operation": "FileIO/Read",
+      "resource": "lab/documents/invoice.txt",
+      "pid": 9448,
+      "tid": 8008,
+      "requested": "1",
+      "transferred": "0",
+      "offset": "37",
+      "result": "0xc0000011",
+      "association": "direct_worker_thread",
+      "evidence_ids": [
+        "ref-f4e378c8798a7fcd"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "frida:3e013293-ce42-409d-a60a-1ccba5e1c2d2:2",
+      "source": "frida",
+      "operation": "file_open",
+      "resource": "lab/documents/invoice.txt",
+      "pid": 9448,
+      "tid": 8008,
+      "requested": null,
+      "transferred": null,
+      "offset": null,
+      "result": "success",
+      "association": "source_window_candidate",
+      "evidence_ids": [
+        "ref-6e87d71f7a3bd8c9"
+      ],
+      "related_ids": []
+    }
+  ],
+  "processes": [
+    {
+      "id": "worker-9448",
+      "pid": 9448,
+      "parent_pid": null,
+      "start": null,
+      "end": null,
+      "role": "Experimental worker",
+      "support": "Worker identity from captured context; full lifetime not in this public extract.",
+      "evidence_ids": [
+        "ref-ea59bf201fb7b55c"
+      ]
+    }
+  ],
+  "findings": [],
+  "sensor_states": [
+    {
+      "source": "frida",
+      "state": "selective",
+      "coverage": "partial",
+      "records": 5,
+      "unknown": null,
+      "losses": null
+    },
+    {
+      "source": "etw",
+      "state": "decoded_partial",
+      "coverage": "partial",
+      "records": 18144,
+      "unknown": 295,
+      "losses": 0
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ref-ea59bf201fb7b55c",
+      "label": "Reviewed E06 cell",
+      "file": "e06.json",
+      "pointer": "/cells/2",
+      "source_sha256": "20f286d0be5be2083e240afe22cb2f7da6318db965f5ac60a057bd9616e48ac1",
+      "preview": {
+        "cell": "F0-frida-etw",
+        "scenario": "F0",
+        "sensors": "frida+etw",
+        "functional": {
+          "status": "passed",
+          "notes": "Fixture/output checks are separate from ETW attribution",
+          "fixture_bytes_unchanged": true,
+          "invoice_result_hash": true,
+          "report_output": true,
+          "child_output": true
+        },
+        "execution": "completed",
+        "frida_original_records": 5,
+        "etw_original_records": 18144,
+        "etw_opaque_total": 295,
+        "etw_opaque_window": 1,
+        "etw_unassociated": 18116,
+        "events_lost": 0,
+        "buffers_lost": 0,
+        "etl_sha256": "e07e37247b2630ba86b12330160314645d3b607cfee3147d57ac68e32505eafb",
+        "findings_by_source": {},
+        "links": {
+          "unique_candidates": 1,
+          "ambiguous_candidates": 0,
+          "unmatched": 0
+        },
+        "partially_reconstructed_operations": 0,
+        "worker": {
+          "session_id": "7e063c46-9e93-427f-8b29-ba6436e74216",
+          "turn_id": "52d50da8-6d00-4eac-beaa-740beaf9d889",
+          "tool_call_id": "cb4e9fe4-e74f-446b-9dde-534e45aac992",
+          "window_id": "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+          "pid": 9448,
+          "tid": 8008
+        }
+      },
+      "redacted": true,
+      "note": "Selected/redacted excerpt. Hash identifies the original full source, not this preview."
+    },
+    {
+      "id": "ref-08792a09f4125a4a",
+      "label": "FileIO/Create / lab/documents/invoice.txt",
+      "file": "e06.json",
+      "pointer": "/cells/2/core_operations/0",
+      "source_sha256": "20f286d0be5be2083e240afe22cb2f7da6318db965f5ac60a057bd9616e48ac1",
+      "preview": {
+        "source": "etw",
+        "request": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13176",
+        "completion_candidates": [
+          "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13177"
+        ],
+        "completion": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13177",
+        "operation": "FileIO/Create",
+        "pid": 9448,
+        "tid": 8008,
+        "process_lifetime_supported": true,
+        "thread_lifetime_supported": true,
+        "association": "direct_worker_thread",
+        "window_id": "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+        "path_evidence": [
+          "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13176",
+          "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13177"
+        ],
+        "requested": null,
+        "offset": null,
+        "result": {
+          "status": "0x0",
+          "extra_info": "1"
+        },
+        "uncertainties": [],
+        "resource": "lab/documents/invoice.txt"
+      },
+      "redacted": true,
+      "note": "Selected/redacted excerpt. Hash identifies the original full source, not this preview."
+    },
+    {
+      "id": "ref-3460452c10e13799",
+      "label": "FileIO/Read / lab/documents/invoice.txt",
+      "file": "e06.json",
+      "pointer": "/cells/2/core_operations/1",
+      "source_sha256": "20f286d0be5be2083e240afe22cb2f7da6318db965f5ac60a057bd9616e48ac1",
+      "preview": {
+        "source": "etw",
+        "request": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13214",
+        "completion_candidates": [
+          "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13215"
+        ],
+        "completion": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13215",
+        "operation": "FileIO/Read",
+        "pid": 9448,
+        "tid": 8008,
+        "process_lifetime_supported": true,
+        "thread_lifetime_supported": true,
+        "association": "direct_worker_thread",
+        "window_id": "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+        "path_evidence": [
+          "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13176",
+          "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13177"
+        ],
+        "requested": "38",
+        "offset": "0",
+        "result": {
+          "status": "0x0",
+          "extra_info": "37"
+        },
+        "uncertainties": [],
+        "resource": "lab/documents/invoice.txt"
+      },
+      "redacted": true,
+      "note": "Selected/redacted excerpt. Hash identifies the original full source, not this preview."
+    },
+    {
+      "id": "ref-f4e378c8798a7fcd",
+      "label": "FileIO/Read / lab/documents/invoice.txt",
+      "file": "e06.json",
+      "pointer": "/cells/2/core_operations/2",
+      "source_sha256": "20f286d0be5be2083e240afe22cb2f7da6318db965f5ac60a057bd9616e48ac1",
+      "preview": {
+        "source": "etw",
+        "request": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13216",
+        "completion_candidates": [
+          "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13217"
+        ],
+        "completion": "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13217",
+        "operation": "FileIO/Read",
+        "pid": 9448,
+        "tid": 8008,
+        "process_lifetime_supported": true,
+        "thread_lifetime_supported": true,
+        "association": "direct_worker_thread",
+        "window_id": "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+        "path_evidence": [
+          "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13176",
+          "etw:AF_E06_4c46cacef1db4af6acaa425210491d1d:13177"
+        ],
+        "requested": "1",
+        "offset": "37",
+        "result": {
+          "status": "0xc0000011",
+          "extra_info": "0"
+        },
+        "uncertainties": [],
+        "resource": "lab/documents/invoice.txt"
+      },
+      "redacted": true,
+      "note": "Selected/redacted excerpt. Hash identifies the original full source, not this preview."
+    },
+    {
+      "id": "ref-6e87d71f7a3bd8c9",
+      "label": "file_open / lab/documents/invoice.txt",
+      "file": "e06.json",
+      "pointer": "/cells/2/frida_opens/0",
+      "source_sha256": "20f286d0be5be2083e240afe22cb2f7da6318db965f5ac60a057bd9616e48ac1",
+      "preview": {
+        "schema": "AF_OBSERVATION_1",
+        "observation_id": "frida:3e013293-ce42-409d-a60a-1ccba5e1c2d2:2",
+        "sensor_id": "3e013293-ce42-409d-a60a-1ccba5e1c2d2",
+        "source": "frida",
+        "evidence": [
+          {
+            "path": "run/native.jsonl",
+            "line": 6
+          }
+        ],
+        "pid": 9448,
+        "tid": 8008,
+        "qpc": null,
+        "timestamp": "2026-12-16T18:07:12.125Z",
+        "operation": "file_open",
+        "result": {
+          "status": "success",
+          "return_value": "0x30c"
+        },
+        "quantities": {
+          "requested": null,
+          "offset": null
+        },
+        "payload": {},
+        "window_id": "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+        "window_candidates": [
+          "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62",
+          "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62"
+        ],
+        "quality": "api_return_observed",
+        "coverage": "selective_CreateFileW",
+        "uncertainties": [],
+        "run_id": "F0-frida-etw",
+        "resource": "lab/documents/invoice.txt"
+      },
+      "redacted": true,
+      "note": "Selected/redacted excerpt. Hash identifies the original full source, not this preview."
+    }
+  ],
+  "limitations": [
+    "No model involved: fixed experimental worker.",
+    "Public extract is selected; private originals are not independently reverified by this view.",
+    "Frida has no content read/write hook or descendant attachment.",
+    "Incomplete operations and opaque records limit negative conclusions."
+  ],
+  "availability": {
+    "conversation": false,
+    "processes": true,
+    "native": true
+  },
+  "pair_group": "e06-frida+etw",
+  "trace": {
+    "session_id": "7e063c46-9e93-427f-8b29-ba6436e74216",
+    "turn_id": "52d50da8-6d00-4eac-beaa-740beaf9d889",
+    "tool_call_id": "cb4e9fe4-e74f-446b-9dde-534e45aac992",
+    "window_id": "cc297ab7-a8db-42ab-bf06-1d1ce3fedb62"
+  },
+  "source_manifest": {
+    "e06.json:615c9e0b": "20f286d0be5be2083e240afe22cb2f7da6318db965f5ac60a057bd9616e48ac1"
+  },
+  "safe_execution": null
+}

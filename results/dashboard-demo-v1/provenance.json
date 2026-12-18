@@ -1,0 +1,21 @@
+{
+  "schema_version": "AF_DASHBOARD_PUBLIC_PROVENANCE_1",
+  "case_count": 26,
+  "source_families": [
+    "E05 finite V2 pair 1 from reviewed v0.1.0 derivative",
+    "E06 corrected 15-cell reviewed v0.1.0 derivative",
+    "Gemini real remote control and synthetic dependency side effect, 2026-12-16",
+    "E07 real Gemini attempt 004, scripted decisions with real Windows execution, and incomplete attempts"
+  ],
+  "transformations": [
+    "Explicit case and record allowlist",
+    "Private filesystem roots replaced with lab aliases or withheld",
+    "Unrelated global process and ETW streams not exposed",
+    "Provider opaque signatures and credential-bearing keys excluded",
+    "Source operation quantities preserved as strings",
+    "Unknown/unassociated totals and historical V1 failures retained",
+    "Resource review grouping is not a physical-action count"
+  ],
+  "verification_scope": "Catalog hashes verify public case bytes. Case source_manifest identifies full selected source files. Remote decoded ETW records were checked against existing received manifests. E05/E06 original verification is recorded by the prior public export, not rerun by this viewer. No new capture or detector run.",
+  "originals": "Private and unchanged. Source SHA-256 values refer to original full files; previews are redacted excerpts with different bytes. Public data alone cannot independently reproduce private ETL decoding."
+}

@@ -192,3 +192,13 @@ The full ETW JSONL files are substantially larger than the compact derived repor
 A future UI can start with the reviewed reports and resolve raw evidence on demand;
 this document does not require adding a database or service. Keep originals local,
 read-only from the UI, and exclude `.env`, SSH configs and credentials entirely.
+
+
+## Implemented presentation projection
+
+The dashboard adds `AF_DASHBOARD_VIEW_1`, documented in `dashboard.md` and
+`schemas/dashboard-view-v1.schema.json`. It is a selected display projection,
+not a replacement for any original schema. Public derivatives in
+`results/dashboard-demo-v1/` contain original source hashes and redacted excerpts;
+Local Lab verifies explicitly registered source files before projecting them.
+No viewer operation reruns the forensic engine.

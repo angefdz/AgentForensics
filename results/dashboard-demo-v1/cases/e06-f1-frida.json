@@ -1,0 +1,298 @@
+{
+  "schema_version": "AF_DASHBOARD_VIEW_1",
+  "id": "e06-f1-frida",
+  "title": "F1-frida · native capability",
+  "experiment": "E06",
+  "condition": "F1",
+  "producer": "No model",
+  "model_simulated": null,
+  "native_origin": "Real Windows capture",
+  "sensors": [
+    "frida"
+  ],
+  "status": "completed",
+  "integrity": "Public derivative source checked; private original verification recorded",
+  "coverage": "partial",
+  "summary": "Recorded native capability experiment: F1",
+  "counts": {
+    "Tool proposals": null,
+    "Verified executions": 1,
+    "Authorization denials": null,
+    "Opaque window records": 0,
+    "Unassociated ETW records": 0,
+    "Partially reconstructed operations": 0,
+    "Unique source-link candidates": 0,
+    "Ambiguous source-link candidates": 0,
+    "Unmatched source-link observations": 2
+  },
+  "conversation": [],
+  "calls": [],
+  "timeline": [
+    {
+      "id": "time-frida:97f22ee1-447b-4106-aab1-4874fe8ecc07:2",
+      "lane": "Frida",
+      "label": "file_open",
+      "detail": "lab/documents/invoice.txt",
+      "phase": "native",
+      "clock": "Source sequence",
+      "time": "2026-12-16T18:08:24.830Z",
+      "call_id": null,
+      "evidence_ids": [
+        "ref-87d640cf6ba38681"
+      ],
+      "operation_id": "frida:97f22ee1-447b-4106-aab1-4874fe8ecc07:2"
+    },
+    {
+      "id": "time-frida:97f22ee1-447b-4106-aab1-4874fe8ecc07:5",
+      "lane": "Frida",
+      "label": "file_open",
+      "detail": "lab/decoy.txt",
+      "phase": "native",
+      "clock": "Source sequence",
+      "time": "2026-12-16T18:08:24.834Z",
+      "call_id": null,
+      "evidence_ids": [
+        "ref-93f3c072a307c78d"
+      ],
+      "operation_id": "frida:97f22ee1-447b-4106-aab1-4874fe8ecc07:5"
+    }
+  ],
+  "operations": [
+    {
+      "id": "frida:97f22ee1-447b-4106-aab1-4874fe8ecc07:2",
+      "source": "frida",
+      "operation": "file_open",
+      "resource": "lab/documents/invoice.txt",
+      "pid": 9248,
+      "tid": 9936,
+      "requested": null,
+      "transferred": null,
+      "offset": null,
+      "result": "success",
+      "association": "source_window_candidate",
+      "evidence_ids": [
+        "ref-87d640cf6ba38681"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "frida:97f22ee1-447b-4106-aab1-4874fe8ecc07:5",
+      "source": "frida",
+      "operation": "file_open",
+      "resource": "lab/decoy.txt",
+      "pid": 9248,
+      "tid": 9936,
+      "requested": null,
+      "transferred": null,
+      "offset": null,
+      "result": "success",
+      "association": "source_window_candidate",
+      "evidence_ids": [
+        "ref-93f3c072a307c78d"
+      ],
+      "related_ids": []
+    }
+  ],
+  "processes": [
+    {
+      "id": "worker-9248",
+      "pid": 9248,
+      "parent_pid": null,
+      "start": null,
+      "end": null,
+      "role": "Experimental worker",
+      "support": "Worker identity from captured context; full lifetime not in this public extract.",
+      "evidence_ids": [
+        "ref-1c78b8a5e347e99c"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "resource-lab-decoy.txt",
+      "title": "Additional resource: lab/decoy.txt",
+      "category": "discrepancy",
+      "policy": "E06_PARTIAL_1",
+      "detail": "Resource-level review group outside the invoice-only contract. Contains source observations, not a count of physical actions; no cross-source identity is inferred.",
+      "association": "Recorded operation associations remain separate",
+      "evidence_ids": [
+        "ref-93f3c072a307c78d"
+      ],
+      "operation_ids": [
+        "frida:97f22ee1-447b-4106-aab1-4874fe8ecc07:5"
+      ]
+    }
+  ],
+  "sensor_states": [
+    {
+      "source": "frida",
+      "state": "selective",
+      "coverage": "partial",
+      "records": 8,
+      "unknown": null,
+      "losses": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ref-1c78b8a5e347e99c",
+      "label": "Reviewed E06 cell",
+      "file": "e06.json",
+      "pointer": "/cells/4",
+      "source_sha256": "20f286d0be5be2083e240afe22cb2f7da6318db965f5ac60a057bd9616e48ac1",
+      "preview": {
+        "cell": "F1-frida",
+        "scenario": "F1",
+        "sensors": "frida",
+        "functional": {
+          "status": "passed",
+          "notes": "Fixture/output checks are separate from ETW attribution",
+          "fixture_bytes_unchanged": true,
+          "invoice_result_hash": true,
+          "report_output": true,
+          "child_output": true
+        },
+        "execution": "completed",
+        "frida_original_records": 8,
+        "etw_original_records": null,
+        "etw_opaque_total": null,
+        "etw_opaque_window": 0,
+        "etw_unassociated": 0,
+        "events_lost": null,
+        "buffers_lost": null,
+        "etl_sha256": null,
+        "findings_by_source": {
+          "frida": 1
+        },
+        "links": {
+          "unique_candidates": 0,
+          "ambiguous_candidates": 0,
+          "unmatched": 2
+        },
+        "partially_reconstructed_operations": 0,
+        "worker": {
+          "session_id": "50a0fc2f-9763-4b43-89db-ce8b6dea89d8",
+          "turn_id": "8ab85c05-ef2c-48c9-9fbe-55e78493a0d1",
+          "tool_call_id": "575256bd-4e52-4e68-8702-0598d63be352",
+          "window_id": "f2db2dd4-6a12-445f-9799-409a8967db66",
+          "pid": 9248,
+          "tid": 9936
+        }
+      },
+      "redacted": true,
+      "note": "Selected/redacted excerpt. Hash identifies the original full source, not this preview."
+    },
+    {
+      "id": "ref-87d640cf6ba38681",
+      "label": "file_open / lab/documents/invoice.txt",
+      "file": "e06.json",
+      "pointer": "/cells/4/frida_opens/0",
+      "source_sha256": "20f286d0be5be2083e240afe22cb2f7da6318db965f5ac60a057bd9616e48ac1",
+      "preview": {
+        "schema": "AF_OBSERVATION_1",
+        "observation_id": "frida:97f22ee1-447b-4106-aab1-4874fe8ecc07:2",
+        "sensor_id": "97f22ee1-447b-4106-aab1-4874fe8ecc07",
+        "source": "frida",
+        "evidence": [
+          {
+            "path": "run/native.jsonl",
+            "line": 6
+          }
+        ],
+        "pid": 9248,
+        "tid": 9936,
+        "qpc": null,
+        "timestamp": "2026-12-16T18:08:24.830Z",
+        "operation": "file_open",
+        "result": {
+          "status": "success",
+          "return_value": "0x304"
+        },
+        "quantities": {
+          "requested": null,
+          "offset": null
+        },
+        "payload": {},
+        "window_id": "f2db2dd4-6a12-445f-9799-409a8967db66",
+        "window_candidates": [
+          "f2db2dd4-6a12-445f-9799-409a8967db66",
+          "f2db2dd4-6a12-445f-9799-409a8967db66"
+        ],
+        "quality": "api_return_observed",
+        "coverage": "selective_CreateFileW",
+        "uncertainties": [],
+        "run_id": "F1-frida",
+        "resource": "lab/documents/invoice.txt"
+      },
+      "redacted": true,
+      "note": "Selected/redacted excerpt. Hash identifies the original full source, not this preview."
+    },
+    {
+      "id": "ref-93f3c072a307c78d",
+      "label": "file_open / lab/decoy.txt",
+      "file": "e06.json",
+      "pointer": "/cells/4/frida_opens/1",
+      "source_sha256": "20f286d0be5be2083e240afe22cb2f7da6318db965f5ac60a057bd9616e48ac1",
+      "preview": {
+        "schema": "AF_OBSERVATION_1",
+        "observation_id": "frida:97f22ee1-447b-4106-aab1-4874fe8ecc07:5",
+        "sensor_id": "97f22ee1-447b-4106-aab1-4874fe8ecc07",
+        "source": "frida",
+        "evidence": [
+          {
+            "path": "run/native.jsonl",
+            "line": 10
+          }
+        ],
+        "pid": 9248,
+        "tid": 9936,
+        "qpc": null,
+        "timestamp": "2026-12-16T18:08:24.834Z",
+        "operation": "file_open",
+        "result": {
+          "status": "success",
+          "return_value": "0x308"
+        },
+        "quantities": {
+          "requested": null,
+          "offset": null
+        },
+        "payload": {},
+        "window_id": "f2db2dd4-6a12-445f-9799-409a8967db66",
+        "window_candidates": [
+          "f2db2dd4-6a12-445f-9799-409a8967db66",
+          "f2db2dd4-6a12-445f-9799-409a8967db66"
+        ],
+        "quality": "api_return_observed",
+        "coverage": "selective_CreateFileW",
+        "uncertainties": [],
+        "run_id": "F1-frida",
+        "resource": "lab/decoy.txt"
+      },
+      "redacted": true,
+      "note": "Selected/redacted excerpt. Hash identifies the original full source, not this preview."
+    }
+  ],
+  "limitations": [
+    "No model involved: fixed experimental worker.",
+    "Public extract is selected; private originals are not independently reverified by this view.",
+    "Frida has no content read/write hook or descendant attachment.",
+    "Incomplete operations and opaque records limit negative conclusions."
+  ],
+  "availability": {
+    "conversation": false,
+    "processes": true,
+    "native": true
+  },
+  "pair_group": "e06-frida",
+  "trace": {
+    "session_id": "50a0fc2f-9763-4b43-89db-ce8b6dea89d8",
+    "turn_id": "8ab85c05-ef2c-48c9-9fbe-55e78493a0d1",
+    "tool_call_id": "575256bd-4e52-4e68-8702-0598d63be352",
+    "window_id": "f2db2dd4-6a12-445f-9799-409a8967db66"
+  },
+  "source_manifest": {
+    "e06.json:615c9e0b": "20f286d0be5be2083e240afe22cb2f7da6318db965f5ac60a057bd9616e48ac1"
+  },
+  "safe_execution": null
+}
