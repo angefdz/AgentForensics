@@ -135,3 +135,11 @@ console. They are superseded for the current UI by
 Gemini/local simulation is now supported independently of Windows activation.
 Legacy profile IDs and saved session attribution remain compatible. Real API
 and Windows validation of the revised console remain separate authorization gates.
+
+## Navigation separation
+
+See [the current navigation guide](navigation.md). Saved user sessions now open
+inside Session History, independently of the active console. All historical
+research has moved to Experiments; Public Demo highlights only the two existing
+real Gemini demonstrations. Earlier descriptions of the combined run selector
+and research-session history refer to the initial console and are superseded.

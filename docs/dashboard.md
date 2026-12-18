@@ -93,3 +93,10 @@ npm --prefix web run build:lab
 ```
 
 See `dashboard-validation-20261217.md` for measured test/browser results and remaining limits. Unit tests use stored evidence or synthetic inputs, not new Windows observations. Native integration tests remain opt-in and were not repeated. The viewer does not make the finite E05/E06/E07 results universal.
+
+## Current navigation
+
+[The navigation update](navigation.md) separates local live monitoring, saved
+user sessions and the historical Experiments catalog. Public Demo highlights
+only the two recorded Gemini demonstrations; all 26 records remain accessible
+under Experiments. There is no research selector in Local Lab Live Monitoring.

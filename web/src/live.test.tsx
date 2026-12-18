@@ -12,10 +12,10 @@ const root=resolve(process.cwd(),'../results/dashboard-demo-v1');
 const event=(sequence=1,session='synthetic-session'):LiveEvent=>({schema_version:'AF_LIVE_EVENT_1',sequence,session_id:session,kind:'tool_authorization',recorded_at:'2026-12-17T00:00:00Z',timing:'live_application',simulation:true,data:{decision:'rejected',reason:'one_read_per_turn_exhausted'}});
 const snapshot:Session={schema_version:'AF_LIVE_SESSION_1',id:'synthetic-session',profile:'simulation',provider:'ScriptedModel',model_simulated:true,simulation:true,status:'idle',busy:false,closed:false,error:null,components:Object.fromEntries(['Gemini','SSH','Worker','Frida','ETW'].map(k=>[k,{state:'not_used',basis:'Portable simulation',checked_at:null}])),messages:[],events:[],cases:[],coverage:'not_observed',safe_execution:null,generations_used:0,generation_limit:8};
 const caps:Capabilities={profiles:[{id:'simulation',name:'Portable simulation',enabled:true,provider:'ScriptedModel',native:false},{id:'gemini-windows',name:'Gemini / real Windows',enabled:false,provider:'Gemini',native:true}],native_delivery:'after_execution',etw_delivery:'ETL decode after execution',allowed_tool:'read_document(invoice-001)',authorization:'E07_ONE_READ_PER_TURN_1'};
-afterEach(()=>{vi.unstubAllEnvs();vi.unstubAllGlobals()});
+afterEach(()=>{vi.restoreAllMocks();vi.unstubAllEnvs();vi.unstubAllGlobals()});
 function publicFetch(){vi.stubGlobal('crypto',webcrypto);vi.stubGlobal('fetch',vi.fn(async(url:string)=>new Response(readFileSync(resolve(root,url.replace(/^.*data\//,'')),'utf8'))));}
 describe('recorded-first public console',()=>{
- it('opens a comprehensible recorded session without any local API call',async()=>{publicFetch();location.hash='gemini-side-effect';render(<App/>);await screen.findByText('Unexpected lab/decoy.txt');expect(screen.getByRole('heading',{name:'Recorded Session'})).toBeTruthy();expect(screen.getByRole('button',{name:'Live execution disabled'}).hasAttribute('disabled')).toBe(true);expect(screen.getByText('What Windows actually showed')).toBeTruthy();expect(vi.mocked(fetch).mock.calls.every(([u])=>!String(u).includes('/api/'))).toBe(true);await userEvent.click(screen.getByRole('button',{name:'Session History'}));expect(await screen.findByRole('heading',{name:'Session History'})).toBeTruthy();expect(screen.getByRole('heading',{name:'Invoice summary · legitimate dependency'})).toBeTruthy()});
+ it('opens a comprehensible recorded session without any local API call',async()=>{publicFetch();location.hash='gemini-side-effect';render(<App/>);await screen.findByText('Unexpected lab/decoy.txt');expect(screen.getByRole('heading',{name:'Recorded Session'})).toBeTruthy();expect(screen.getByRole('button',{name:'Live execution disabled'}).hasAttribute('disabled')).toBe(true);expect(screen.getByText('What Windows actually showed')).toBeTruthy();expect(vi.mocked(fetch).mock.calls.every(([u])=>!String(u).includes('/api/'))).toBe(true);await userEvent.click(screen.getByRole('button',{name:'Session History'}));expect(await screen.findByRole('heading',{name:'Session History'})).toBeTruthy();expect(screen.queryByRole('heading',{name:'Invoice summary · legitimate dependency'})).toBeNull();expect(screen.getByText(/no private session history/)).toBeTruthy()});
  it('keeps the full historical investigation and comparison reachable',async()=>{publicFetch();location.hash='gemini-side-effect';render(<App/>);await screen.findByText('Unexpected lab/decoy.txt');await userEvent.click(screen.getByRole('button',{name:'Open full investigation'}));await screen.findByRole('heading',{name:'Agent document monitoring'});await userEvent.click(screen.getByRole('tab',{name:'Comparison'}));expect((screen.getByLabelText('Comparison run') as HTMLSelectElement).options.length).toBe(26)});
  it('explains ETW post-execution timing in Settings',async()=>{publicFetch();render(<App/>);await userEvent.click(screen.getByRole('button',{name:'Settings'}));expect(screen.getByText(/ETW is decoded offline/)).toBeTruthy();expect(vi.mocked(fetch).mock.calls.every(([u])=>!String(u).includes('/api/'))).toBe(true)});
 });
@@ -96,5 +96,54 @@ describe('recorded security navigation',()=>{
   expect(screen.getByText('Full source SHA-256')).toBeTruthy();
   await userEvent.click(screen.getByRole('button',{name:'Clear security filter'}));
   expect(screen.queryByRole('button',{name:'Clear security filter'})).toBeNull();
+ });
+});
+
+describe('separate user sessions and research navigation',()=>{
+ it('limits the public landing page to the two real Gemini demonstrations',async()=>{
+  publicFetch();location.hash='';render(<App/>);await screen.findByText('Unexpected lab/decoy.txt');
+  expect(screen.queryByLabelText('Recorded session')).toBeNull();
+  expect(screen.getByRole('button',{name:'Legitimate execution'})).toBeTruthy();
+  await userEvent.click(screen.getByRole('button',{name:'Legitimate execution'}));
+  await screen.findByRole('button',{name:'0 Findings'});
+  expect(vi.mocked(fetch).mock.calls.every(([u])=>!String(u).includes('/api/'))).toBe(true);
+ });
+ it('keeps all 26 experiments discoverable with filters and bounded pages',async()=>{
+  publicFetch();location.hash='';render(<App/>);
+  await screen.findByText('Unexpected lab/decoy.txt');await userEvent.click(screen.getByRole('button',{name:'Experiments'}));
+  expect(screen.getAllByRole('button',{name:'Investigate evidence'})).toHaveLength(8);
+  expect(screen.getByText(/26 recorded runs/)).toBeTruthy();
+  await userEvent.selectOptions(screen.getByLabelText('Experiment experiment'),'Gemini');
+  expect(screen.getAllByRole('button',{name:'Investigate evidence'})).toHaveLength(2);
+  await userEvent.selectOptions(screen.getByLabelText('Experiment scenario'),'side-effect');
+  expect(screen.getAllByRole('button',{name:'Investigate evidence'})).toHaveLength(1);
+  await userEvent.click(screen.getByRole('button',{name:'Clear experiment filters'}));
+  await userEvent.click(screen.getByRole('button',{name:'Next experiments'}));expect(screen.getByText('Page 2 of 4')).toBeTruthy();
+ });
+ it('preserves active session and draft while reviewing saved history and experiments',async()=>{
+  vi.stubEnv('MODE','lab');
+  vi.stubGlobal('fetch',vi.fn(async()=>new Response(JSON.stringify({schema_version:'AF_DASHBOARD_CATALOG_1',cases:[]}))));
+  vi.spyOn(LiveClient.prototype,'capabilities').mockResolvedValue(caps);
+  const create=vi.spyOn(LiveClient.prototype,'create').mockResolvedValue(snapshot);
+  vi.spyOn(LiveClient.prototype,'stream').mockImplementation((_id,_cursor,_onEvent,signal,onOpen)=>{onOpen?.();return new Promise<void>(resolve=>signal.addEventListener('abort',()=>resolve()))});
+  const saved={...snapshot,id:'saved-only',status:'saved',closed:true,messages:[{role:'user',content:'Saved synthetic instruction'}]};
+  vi.spyOn(LiveClient.prototype,'list').mockResolvedValue([{...saved},{...snapshot}]);
+  vi.spyOn(LiveClient.prototype,'snapshot').mockResolvedValue(saved);
+  render(<App/>);await userEvent.click(screen.getByRole('button',{name:'Settings'}));
+  await userEvent.type(screen.getByLabelText('Viewer token'),'synthetic-viewer-token-not-a-real-secret-0000');
+  await userEvent.click(screen.getByRole('button',{name:'Connect local backend'}));
+  await userEvent.click(await screen.findByRole('button',{name:'Start session'}));
+  const input=screen.getByLabelText('Synthetic laboratory instructions only');await waitFor(()=>expect(input.hasAttribute('disabled')).toBe(false));
+  await userEvent.clear(input);await userEvent.type(input,'Unsent synthetic draft');
+  expect(screen.queryByLabelText('Recorded session')).toBeNull();
+  await userEvent.click(screen.getByRole('button',{name:'Experiments'}));await screen.findByRole('heading',{name:'Experiments'});
+  await userEvent.click(screen.getByRole('button',{name:'Session History'}));
+  await userEvent.click(await screen.findByRole('button',{name:'Review saved activity'}));
+  expect(await screen.findByRole('heading',{name:'Saved Session'})).toBeTruthy();
+  expect(screen.getByText('Saved synthetic instruction')).toBeTruthy();
+  expect(screen.getByRole('button',{name:'Send instruction'}).hasAttribute('disabled')).toBe(true);
+  await userEvent.click(screen.getByRole('button',{name:'Live Monitoring'}));
+  expect((screen.getByLabelText('Synthetic laboratory instructions only') as HTMLTextAreaElement).value).toBe('Unsent synthetic draft');
+  expect(create).toHaveBeenCalledTimes(1);expect(screen.getByRole('button',{name:'Save session'})).toBeTruthy();
  });
 });
